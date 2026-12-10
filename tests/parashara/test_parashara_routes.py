@@ -21,7 +21,9 @@ def client():
 
 
 def test_router_is_registered():
-    paths = {r.path for r in app.routes if getattr(r, "path", "").startswith("/parashara")}
+    # Read the registered paths from the OpenAPI schema: newer FastAPI keeps an included router
+    # as one entry in app.routes instead of copying its routes there.
+    paths = {p for p in app.openapi()["paths"] if p.startswith("/parashara")}
     assert {"/parashara/reading", "/parashara/reading/markdown",
             "/parashara/reading/html"} <= paths
 

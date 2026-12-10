@@ -9,6 +9,7 @@ from app.parashara.doctrine.sources import Citation, verify
 from tools.parashara.synthesis_report_card import (
     SYNTH_TO_RAMAN, score, score_bphs, score_field_case)
 from app.parashara.synthesis.judgment import VERDICT_MEANING
+from corpus_presence import needs_corpus
 
 
 class TestReportCard:
@@ -32,6 +33,7 @@ class TestReportCard:
         assert len(f["events"]) == 14
         assert all(0.0 <= e["chance"] <= 1.0 for e in f["events"])
 
+    @needs_corpus
     def test_bphs_track_scores_every_assertion_with_resolving_citations(self):
         """Track 3 scores all 12 BPHS-note assertions, each pinned to a real corpus line."""
         t = score_bphs()

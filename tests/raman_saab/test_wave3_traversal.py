@@ -61,7 +61,7 @@ def _md_block(markdown: str, house: int) -> str:
     assert i >= 0, house
     j = markdown.find(f"### House {house + 1} ", i)
     if j < 0:
-        j = markdown.find("## House strength cross-check", i)
+        j = markdown.find("## For and against, matter by matter", i)
     return markdown[i:j if j > i else len(markdown)]
 
 
@@ -448,6 +448,10 @@ class TestGuardSweep:
         """Wave-3 adds structure with tables/bold/blockquotes only — the frozen `## `
         markers and their order are untouched."""
         i = markdown.find("## House-by-house reading")
-        j = markdown.find("## House strength cross-check")
+        # The house section ends at the next section in the reading arc. Since v43
+        # (2026-10-31) that is "For and against, matter by matter", placed right after the
+        # house-by-house reading; before v43 it was "House strength cross-check".
+        j = markdown.find("## For and against, matter by matter", i)
+        assert 0 <= i < j
         section = markdown[i + 3:j]
         assert not re.search(r"^## ", section, re.MULTILINE)

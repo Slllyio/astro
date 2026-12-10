@@ -11,6 +11,7 @@ import pytest
 from app.parashara.chart.bhava_chart import bhava_factors, judge_all_bhavas, judge_bhava
 from app.parashara.judges.bhava_prosperity import BhavaFactors, judge_prosperity
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _neutral(**over) -> BhavaFactors:
@@ -104,11 +105,13 @@ class TestNetVerdict:
         assert any(r.startswith("+") for r in v.reasons)
         assert any(r.startswith("-") for r in v.reasons)
 
+    @needs_corpus
     def test_citations_resolve(self):
         v = judge_prosperity(_neutral(benefic_occupant=True))
         for c in v.prosperity + v.annihilation:
             assert verify(c.source), f"{c.key}: {c.source.work}:{c.source.line}"
 
+    @needs_corpus
     def test_citations_point_at_doctrine_not_frontmatter(self):
         """Regression guard for the 2026-08-22 audit defect: the sources cited sloka NUMBERS (14/16)
         as line numbers, which landed in the YAML frontmatter. `verify()` passed but `passage()`
@@ -135,6 +138,7 @@ class TestSuptavastha:
         both = judge_prosperity(_neutral(lord_avastha="mrita", lord_in_supta=True))
         assert both.net_annihilation == 2
 
+    @needs_corpus
     def test_supta_condition_cites_its_sloka(self):
         from app.parashara.doctrine.sources import passage
         v = judge_prosperity(_neutral(lord_in_supta=True))

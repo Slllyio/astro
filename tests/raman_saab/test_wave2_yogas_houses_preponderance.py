@@ -34,7 +34,7 @@ _KEM_CANCELLED = BirthData("Kem Cancelled", 1985, 1, 5, 12, 0, 5.5, 12.97, 77.59
 
 @pytest.fixture(scope="module")
 def report():
-    return build_detailed_report(_CANONICAL, ayanamsa="lahiri")  # canonical pins are Lahiri-sourced (external refs); engine default is raman since 2026-10-23
+    return build_detailed_report(_CANONICAL, on=(2026, 7, 1), ayanamsa="lahiri")  # fixed date: the NOW-row tests need a date inside a yoga window; canonical pins are Lahiri-sourced (external refs); engine default is raman since 2026-10-23
 
 
 @pytest.fixture(scope="module")

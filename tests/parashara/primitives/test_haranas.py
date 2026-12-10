@@ -10,6 +10,7 @@ from app.parashara.chart.cast import cast
 from app.parashara.primitives import haranas as hr
 from app.parashara.primitives.longevity import nisargayu_after_haranas, nisargayu_span
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestAstangata:
@@ -74,6 +75,7 @@ class TestCombination:
 
 
 class TestCitations:
+    @needs_corpus
     def test_all_resolve(self):
         for c in (hr.APPLIES_TO_NISARGAYU, hr.ASTANGATA_SOURCE, hr.SATRU_SOURCE,
                   hr.VYAYADI_SOURCE, hr.KROORODAYA_SOURCE, hr.HIGHEST_ONLY_SOURCE):

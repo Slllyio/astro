@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine.daridra_yogas import SOURCE, detect
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _lines(ys):
@@ -35,11 +36,13 @@ class TestRules:
 
 
 class TestCitations:
+    @needs_corpus
     def test_fired_yogas_cite_ch42(self):
         lons = {"Ketu": 10.0, "Mars": 220.0, "Sun": 100.0, "Moon": 130.0, "Mercury": 160.0,
                 "Jupiter": 50.0, "Venus": 80.0, "Rahu": 190.0, "Saturn": 300.0}
         for y in detect(lons, asc_sign=1):
             assert verify(y.source) and y.source.work == "BPHS-42"
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-42"

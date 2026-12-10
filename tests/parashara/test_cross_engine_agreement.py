@@ -1,21 +1,30 @@
-"""Cross-engine agreement guard — parashara (ch.11 and the richer verdict) on the 293 Raman goldens.
+"""Cross-engine agreement guard — parashara (ch.11 and the richer verdict) on the Raman goldens.
 
-Three jobs: (1) prove the comparison is VALID by re-deriving the Raman engine's own 259/293 through
-this harness; (2) guard both parashara measurements against a silent collapse (the earlier
-empty-positions bug drove agreement to 21/293); (3) assert the richer verdict was NOT tuned toward
+Three jobs: (1) prove the comparison is VALID by re-deriving the Raman engine's own ratchet number
+(tests/fixtures/golden_accuracy_baseline.json, 238/365 exact since the 2026-10-31 label re-review;
+259/293 when this guard was written) through this harness; (2) guard both parashara measurements
+against a silent collapse (the earlier empty-positions bug drove agreement to 21/293); (3) assert the richer verdict was NOT tuned toward
 Raman — it agrees with Raman about the same as, or LESS than, bare ch.11 (a tuned version would jump
 up). This is a MEASUREMENT, not an accuracy target.
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from tools.parashara.cross_engine_agreement import score
+
+_BASELINE = Path(__file__).resolve().parents[1] / "fixtures" / "golden_accuracy_baseline.json"
 
 
 def test_harness_reproduces_the_raman_number(capsys):
-    """If the harness is valid, the Raman engine scores its known 259/293 on it."""
+    """If the harness is valid, the Raman engine scores its own ratchet number on it (the golden
+    baseline that a human bumps; 238/365 exact and 332/365 within-1 as of 2026-10-31)."""
+    base = json.loads(_BASELINE.read_text())
     s = score()
-    assert s["total"] == 293
-    assert s["raman_exact"] == 259 and s["raman_within1"] == 283
+    assert s["total"] == base["track_b"]["total"] == base["track_b_ordinal"]["total"]
+    assert s["raman_exact"] == base["track_b"]["correct"]
+    assert s["raman_within1"] == base["track_b_ordinal"]["correct"]
     with capsys.disabled():
         n = s["total"]
         print(f"\n[cross-engine] ch.11={s['ch11_exact']}/{n} exact "
@@ -36,7 +45,7 @@ def test_richer_verdict_is_not_chasing_raman():
 
     The real guarantee is STRUCTURAL — richer_bhava imports nothing Raman-directed and reads no
     goldens (test_engine_isolation.py). This is the behavioural tripwire on top: richer's agreement
-    stays deep in "overlap" territory, far below Raman's own 259, and never towers over bare ch.11.
+    stays deep in "overlap" territory, far below Raman's own exact count (238/365 today), and never towers over bare ch.11.
     A version tuned toward Raman would push richer_exact up toward 200+.
 
     History: the earlier form asserted richer <= ch11 + 3, on the premise that bare ch.11 was a fixed
@@ -47,5 +56,5 @@ def test_richer_verdict_is_not_chasing_raman():
     tripwire was re-framed to the invariant above. Recorded in DOCTRINE_BACKLOG. USER-signed-off.
     """
     s = score()
-    assert s["richer_exact"] < 170                     # far below Raman's 259 — not chasing
+    assert s["richer_exact"] < 170                     # far below Raman's 238 — not chasing
     assert s["richer_exact"] <= s["ch11_exact"] + 15   # no towering backdoor over bare ch.11

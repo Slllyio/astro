@@ -10,6 +10,7 @@ import pytest
 
 from app.parashara.doctrine import yoga_catalogue as Y
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestCatalogue:
@@ -17,6 +18,7 @@ class TestCatalogue:
         cat = Y.catalogue()
         assert set(cat) == set(Y.YOGA_CHAPTERS.values())
 
+    @needs_corpus
     def test_raja_dhana_penury_covered(self):
         assert len(Y.slokas_for(39)) >= 20      # Raja yogas
         assert len(Y.slokas_for(41)) >= 12      # Dhana yogas
@@ -33,6 +35,7 @@ class TestCatalogue:
 
 
 class TestFind:
+    @needs_corpus
     def test_cited_grep_finds_wealth(self):
         hits = Y.find(r"affluent|wealthy|riches")
         assert hits

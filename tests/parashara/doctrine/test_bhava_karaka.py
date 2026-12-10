@@ -9,6 +9,7 @@ import pytest
 
 from app.parashara.doctrine import bhava_karaka as K
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def test_full_order_matches_parashara():
@@ -32,5 +33,6 @@ def test_out_of_range_raises():
         K.karaka_of(13)
 
 
+@needs_corpus
 def test_citation_resolves():
     assert verify(K.SOURCE)

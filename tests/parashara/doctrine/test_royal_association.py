@@ -8,6 +8,7 @@ from __future__ import annotations
 from app.parashara.chart.cast import cast
 from app.parashara.doctrine.royal_association import SOURCE, detect
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _chart():
@@ -15,6 +16,7 @@ def _chart():
                 tz_offset=5.5, latitude=12.97, longitude=77.59)
 
 
+@needs_corpus
 def test_fires_on_canonical_and_cites_ch40():
     ch = _chart()
     ys = detect(ch.longitudes, asc_sign=ch.asc_sign)
@@ -37,5 +39,6 @@ def test_no_karakas_no_yoga():
     assert detect({"Rahu": 10.0, "Ketu": 190.0}, asc_sign=1) == ()
 
 
+@needs_corpus
 def test_source_resolves():
     assert verify(SOURCE) and SOURCE.work == "BPHS-40"

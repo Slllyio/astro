@@ -12,6 +12,7 @@ from app.parashara.chart.ephemeris import transit_signs
 from app.parashara.doctrine import gochara
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import ashtakavarga as av
+from corpus_presence import needs_corpus
 
 
 def _canonical_signs():
@@ -62,5 +63,6 @@ class TestEphemerisTransit:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(gochara.SOURCE)

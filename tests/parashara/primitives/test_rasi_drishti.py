@@ -5,6 +5,7 @@ import pytest
 
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import rasi_drishti as rd
+from corpus_presence import needs_corpus
 
 
 class TestRasiAspects:
@@ -38,5 +39,6 @@ class TestPlanetsAspecting:
         assert "Moon" not in rd.planets_aspecting_sign(5, {"Sun": 1, "Moon": 3})
 
 
+@needs_corpus
 def test_source_resolves():
     assert verify(rd.SOURCE)

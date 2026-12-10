@@ -10,6 +10,7 @@ import pytest
 
 from app.parashara.doctrine import argala as A
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestArgalaForAscendant:
@@ -46,5 +47,6 @@ class TestArgalaForAscendant:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(A.SOURCE)

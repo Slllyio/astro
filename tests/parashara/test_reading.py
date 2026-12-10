@@ -14,6 +14,7 @@ from app.parashara.chart.cast import cast
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import relationships as rel
 from app.parashara.reading import read
+from corpus_presence import needs_corpus
 
 
 @pytest.fixture(scope="module")
@@ -121,12 +122,14 @@ class TestReadingStructure:
 
 
 class TestTraceability:
+    @needs_corpus
     def test_every_bhava_reason_cites_bphs(self, reading):
         """Each fired condition in every bhava verdict resolves to a real BPHS line."""
         for v in reading.bhavas.values():
             for c in v.prosperity + v.annihilation:
                 assert verify(c.source)
 
+    @needs_corpus
     def test_vimsopaka_and_nisargayu_cite_bphs(self, reading):
         for score in reading.vimsopaka.values():
             assert verify(score.source)

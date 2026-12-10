@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 
 from app.parashara.doctrine import source_lock
+from corpus_presence import needs_corpus
 
 
 def test_lock_file_exists_and_is_populated():
@@ -35,6 +36,7 @@ def test_every_cited_file_is_locked_and_unchanged():
                          + "\n-> re-validate the affected citations, then UPDATE_SOURCE_LOCK=1")
 
 
+@needs_corpus
 def test_enumeration_is_not_vacuous():
     # guard the guard: the citation walk must actually find the many cited files
     assert len(source_lock.cited_files()) >= 40

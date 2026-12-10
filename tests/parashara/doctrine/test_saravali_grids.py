@@ -16,11 +16,13 @@ from app.parashara.doctrine.saravali_grids import (
     planet_in_house,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 _GRAHAS = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
 
 
 class TestGridCoverage:
+    @needs_corpus
     def test_full_84_cell_grid(self):
         g = all_house_effects()
         assert len(g) == 84                      # 7 grahas x 12 houses
@@ -44,22 +46,27 @@ class TestGridCoverage:
 class TestBlockArithmetic:
     """The mapping is by position; the 8th-house Mars sloka proves it (effect = longevity/death)."""
 
+    @needs_corpus
     def test_mars_eighth_is_short_lived(self):
         # sl.33 prints "9h" (OCR of 8th); its effect — short-lived, deformed body — is the 8th house.
         assert "short-lived" in planet_in_house("Mars", 8).text
 
+    @needs_corpus
     def test_mars_seventh_is_about_the_wife(self):
         # sl.32's digit was destroyed ("?h"); "lose his wife" is unmistakably the 7th house.
         assert "wife" in planet_in_house("Mars", 7).text
 
+    @needs_corpus
     def test_sun_first_is_the_ascendant(self):
         assert "Ascendant" in planet_in_house("Sun", 1).text
 
+    @needs_corpus
     def test_saturn_twelfth_is_last_cell(self):
         assert "12th" in planet_in_house("Saturn", 12).text
 
 
 class TestHousePhraseRepair:
+    @needs_corpus
     @pytest.mark.parametrize("planet,house", [
         ("Mars", 6), ("Mars", 7), ("Mars", 8), ("Sun", 7),
         ("Jupiter", 5), ("Jupiter", 6), ("Venus", 5),
@@ -69,11 +76,13 @@ class TestHousePhraseRepair:
         # the leading clause now names the true house, not the OCR digit
         assert f"{house}th" in fixed.split(",")[0]
 
+    @needs_corpus
     def test_correct_digit_left_verbatim(self):
         # Moon-9th already prints "9h"; repair must not rewrite a correct cell.
         raw = planet_in_house("Moon", 9).text
         assert normalize_house_phrase(raw, 9) == raw
 
+    @needs_corpus
     def test_ascendant_wording_left_verbatim(self):
         raw = planet_in_house("Sun", 1).text
         assert normalize_house_phrase(raw, 1) == raw

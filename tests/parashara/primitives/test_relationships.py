@@ -20,6 +20,7 @@ import pytest
 
 from app.parashara.doctrine.sources import passage, verify
 from app.parashara.primitives import relationships as R
+from corpus_presence import needs_corpus
 
 
 class TestParasharasOwnWorkedExamples:
@@ -133,10 +134,12 @@ class TestVargaViswaKey:
 
 
 class TestCitations:
+    @needs_corpus
     def test_the_three_slokas_resolve(self):
         for cite in (R.NAISARGIKA_SOURCE, R.TEMPORARY_SOURCE, R.COMPOUND_SOURCE):
             assert verify(cite), f"{cite.work}:{cite.line} does not resolve"
 
+    @needs_corpus
     def test_citations_point_at_the_right_slokas(self):
         assert "NATURAL RELATIONSHIP" in passage("BPHS-3:934")["text"].upper()
         assert "TEMPORARY" in passage("BPHS-3:1045")["text"].upper()

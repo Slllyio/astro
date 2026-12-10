@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine.antardasa_verses import all_citations, grade_pair, verses
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 _LORDS = ("Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury", "Ketu", "Venus")
 
@@ -12,6 +13,7 @@ class TestCoverage:
         """Every Vimshottari (dasa, antardasa) pair has its own BPHS section."""
         assert set(verses()) == {(m, a) for m in _LORDS for a in _LORDS}
 
+    @needs_corpus
     def test_every_clause_citation_resolves(self):
         """All clause lines point at real corpus lines (465 clauses)."""
         cites = all_citations()

@@ -14,6 +14,7 @@ from app.parashara.primitives.shadbala import dig as D
 from app.parashara.primitives.shadbala import sthana as S
 from app.parashara.primitives.shadbala import total as T
 from app.parashara.primitives.shadbala.kala import KalaContext
+from corpus_presence import needs_corpus
 
 
 class TestNaisargika:
@@ -122,10 +123,12 @@ class TestTotal:
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(N.SOURCE) and verify(D.SOURCE)
         assert verify(S.SOURCE) and verify(S.SAPTAVARGAJA_SOURCE)
 
+    @needs_corpus
     def test_kala_sources_resolve(self):
         from app.parashara.primitives.shadbala import kala as K
         assert verify(K.PAKSHA_SOURCE) and verify(K.AYANA_SOURCE)

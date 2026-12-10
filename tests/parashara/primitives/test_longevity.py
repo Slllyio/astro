@@ -9,6 +9,7 @@ import pytest
 
 from app.parashara.doctrine.sources import passage, verify
 from app.parashara.primitives import longevity as L
+from corpus_presence import needs_corpus
 
 
 class TestAllotments:
@@ -86,9 +87,11 @@ class TestContributionAndSpan:
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(L.YEARS_SOURCE) and verify(L.EXALT_SOURCE)
 
+    @needs_corpus
     def test_citations_point_at_the_right_slokas(self):
         assert "Nisargayu" in passage("BPHS-43:551")["text"] or \
                "NISARGA" in passage("BPHS-43:551")["text"].upper()

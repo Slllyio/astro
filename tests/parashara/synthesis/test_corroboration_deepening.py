@@ -14,6 +14,7 @@ from app.parashara.doctrine.vipareeta import (
 from app.parashara.reading import read
 from app.parashara.synthesis import synthesize
 from app.parashara.synthesis.render_synthesis import to_markdown
+from corpus_presence import needs_corpus
 
 
 def _lon(sign: int, deg: float = 5.0) -> float:
@@ -46,6 +47,7 @@ class TestVipareeta:
         without = detect({"Jupiter": _lon(6)}, asc_sign=1)
         assert not any(y.name == "Vimala" for y in without)
 
+    @needs_corpus
     def test_sources_resolve_and_provenance_is_labeled(self):
         """Every vipareeta citation resolves; the provenance names Mantreswara."""
         for src in (ATTRIBUTION_SOURCE, HARSHA_SOURCE, SARALA_SOURCE, VIMALA_SOURCE):
@@ -82,6 +84,7 @@ class TestDeepenedCorroboration:
                 if e.condition == "vargottama":
                     assert "allied" in e.rule and e.source.work == "SARAVALI-3"
 
+    @needs_corpus
     def test_every_new_citation_resolves(self, report):
         """The deepened evidence keeps the audit promise: every source resolves."""
         for j in report.all_judgments:

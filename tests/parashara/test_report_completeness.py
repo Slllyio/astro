@@ -12,18 +12,20 @@ import pytest
 from app.parashara.chart.cast import cast
 from app.parashara.reading import read
 from app.parashara.render import to_markdown
+from corpus_presence import needs_corpus
 
 # Section markers that MUST appear for any cast chart (the canonical baseline exercises them all).
+# The three wrapped in needs_corpus are built from book text, so they are empty without the corpus.
 _REQUIRED_MARKERS = (
     "## House significations — Parashara's effects of each house (BPHS ch.12–23)",
     "## Planet-in-house effects (Saravali ch.30)",
     "## Two-planet conjunctions (Saravali ch.15)",
-    "Three grahas sharing a sign (Saravali ch.16)",   # canonical: Sun+Jupiter+Venus conjunct
+    pytest.param("Three grahas sharing a sign (Saravali ch.16)", marks=needs_corpus),   # canonical: Sun+Jupiter+Venus conjunct
     "## Dignity concentrations (Saravali ch.45)",      # always shown now (else: 'none')
     "## Chara karakas & Karakamsa (BPHS ch.32",
-    "Parashara's effects by the Karakamsa's sign",     # ch.33 sign passage
+    pytest.param("Parashara's effects by the Karakamsa's sign", marks=needs_corpus),     # ch.33 sign passage
     "## Upagrahas",                                    # ch.3 sub-planets
-    "Effect of each upagraha in the house",            # ch.25 house-effects
+    pytest.param("Effect of each upagraha in the house", marks=needs_corpus),            # ch.25 house-effects
     "## Shodasavarga",                                 # ch.6-7 divisional table
     "What each varga is read for (BPHS-7:",            # ch.7 use-domains
     "## Special ascendants (BPHS ch.5)",               # ch.5 Bhava/Hora/Ghati lagna
@@ -55,6 +57,7 @@ def test_section_renders(report: str, marker: str):
     assert marker in report, f"reading dropped a computed section: {marker!r}"
 
 
+@needs_corpus
 def test_reading_fields_are_populated():
     ch = cast(year=1990, month=7, day=15, hour=12, minute=0,
               tz_offset=5.5, latitude=12.97, longitude=77.59)

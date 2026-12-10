@@ -57,7 +57,8 @@ class TestYoginiPeriods:
         first_lord, years = mds[0][0], yog.CYCLE[idx[mds[0][0]]][1]
         full = [b for b in bhukti_timeline(yog.CYCLE, idx[first_lord], mahadasha_start_year=-el * years)
                 if b.end_year > 0]
-        assert [(a[1], a[3]) for a in mds[0][3]] == pytest.approx([(b.lord, b.end_year) for b in full])
+        assert [a[1] for a in mds[0][3]] == [b.lord for b in full]
+        assert [a[3] for a in mds[0][3]] == pytest.approx([b.end_year for b in full])
         lord, start, _, ads = mds[3]
         ref = bhukti_timeline(yog.CYCLE, idx[lord], mahadasha_start_year=start)
         assert [a[1] for a in ads] == [b.lord for b in ref]

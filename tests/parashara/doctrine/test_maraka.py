@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine.maraka import maraka_planets
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _names(ms):
@@ -31,5 +32,6 @@ class TestMaraka:
         ms = maraka_planets({"Venus": 5}, asc_sign=1)   # Venus lords both 2nd and 7th for Aries
         assert any("stronger" in m.reason for m in ms)
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(maraka_planets({"Venus": 2}, asc_sign=1)[0].source)

@@ -11,6 +11,7 @@ import pytest
 
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import conditional_dasha_systems as cds
+from corpus_presence import needs_corpus
 
 
 class TestTotals:
@@ -90,6 +91,7 @@ class TestExcludedLords:
 
 
 class TestCitations:
+    @needs_corpus
     def test_every_system_citation_resolves(self):
         for s in cds.SYSTEMS.values():
             assert verify(s.source), f"{s.name}: {s.source.work}:{s.source.line}"

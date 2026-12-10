@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib.util
 import pathlib
+from corpus_presence import needs_corpus
 
 _spec = importlib.util.spec_from_file_location(
     "inventory_3hc", pathlib.Path("tools/raman_saab/inventory_3hc.py"))
@@ -16,6 +17,7 @@ inv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(inv)
 
 
+@needs_corpus
 def test_every_combination_lands_in_exactly_one_bucket():
     """anchored + toc-only + illegible + beyond-scan == 300, no overlaps.
 
@@ -32,6 +34,7 @@ def test_every_combination_lands_in_exactly_one_bucket():
     assert len(nums) + len(toc_only) + len(illegible) + len(beyond) == 300
 
 
+@needs_corpus
 def test_known_anchors_hold():
     """Spot-pins against the text: Gajakesari opens the body, and with the complete edition
     present the anchors must reach deep into the far half (the truncated scans stopped at

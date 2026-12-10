@@ -10,6 +10,7 @@ import pytest
 from app.parashara.chart.cast import cast
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import chara_dasha as cd
+from corpus_presence import needs_corpus
 
 _REST = {"Sun": 1, "Moon": 1, "Mars": 1, "Mercury": 1, "Jupiter": 1, "Venus": 1, "Saturn": 1,
          "Rahu": 1, "Ketu": 7}
@@ -126,6 +127,7 @@ class TestRamanExample20:
         assert dict(seq) == printed
 
 
+@needs_corpus
 def test_every_citation_resolves():
     """Each rule constant points at a real corpus line."""
     cites = [v for v in vars(cd).values() if type(v).__name__ == "Citation"]

@@ -6,6 +6,7 @@ import pytest
 from app.parashara.doctrine.sources import passage, verify
 from app.parashara.primitives import jagradadi_avastha as J
 from app.parashara.primitives.relationships import EXALTATION
+from corpus_presence import needs_corpus
 
 
 class TestStates:
@@ -63,6 +64,7 @@ class TestGuards:
         with pytest.raises(ValueError):
             J.jagradadi_avastha("Mars", 13)
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(J.STATE_SOURCE)
         assert "AWAKENING" in passage("BPHS-45:77")["text"].upper() or \

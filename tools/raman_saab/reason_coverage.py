@@ -24,6 +24,21 @@ item says the same thing, only the same step, planet and sign), so the two colum
 reported side by side and the combined figure is labelled an upper estimate. Nothing here
 scores a verdict, and no hold-out is read.
 
+EXTENSION (2026-12-19, fixed and committed BEFORE the display items it marks were written): the
+cited reading's extra reasons (``app.raman_saab.cited.reasons``) are a third column, ``shown``.
+Each carries a kind, the planets it names, a sign and, for a yoga, its name.
+
+- ``named_yoga``: matches when the factor's text names the same yoga (``_YOGA``; a factor naming
+  no yoga in that table is absent). Same sign = ``same``, other sign = ``opposite``.
+- Every other type: the rule above, unchanged. An extra reason is a candidate when its kind IS
+  the factor's type, and it matches when it names one of the factor's planets (any candidate
+  when the factor names none).
+- ``s.both``: a ``same`` mark where the matching extra reasons ALSO carry the other sign. Such a
+  match says little, so it is counted apart; a display that shows both signs cannot hide here.
+- ``chance``: the same factor marked against the extra reasons of the NEXT chart in the coding
+  that has the same house (cyclic). What another person's chart also "matches" is looseness of
+  the rule, not a reason shown.
+
 Usage:
     python -m tools.raman_saab.reason_coverage            # prints the table, writes the JSON
 """
@@ -53,6 +68,26 @@ _CANDIDATES: dict[str, tuple[tuple[str, ...], tuple[str, ...] | None]] = {
     "other_frame": (("moon",), None),
     "nodes": (("house", "lord", "karaka", "moon"), None),
     "dusthana_lords": (("house", "lord", "karaka", "moon"), None),
+}
+
+
+#: yoga name shown by the cited reading -> how a coded factor may spell it
+_YOGA: dict[str, str] = {
+    "Adhi": r"\b(?:Shubh|Subh|Pap)?[Aa]dhi\b", "Amala": r"\bAmala\b",
+    "Anapha": r"\bAnapha\b", "Sunapha": r"\bSunapha\b", "Durudhara": r"\bD[uh]+r[a-z]*dh[uw]?[a-z]*\b",
+    "Bandhana": r"\bBandhana\b", "Bhadra": r"\bBhadra\b",
+    "Budha-Aditya": r"\bBudha?[- ]?[Aa]ditya\b",
+    "Chandra-Mangala": r"\b(?:Chandra|Sasi)[- ]?[Mm]angala\b",
+    "Chatussagara": r"\bChatus[a-z]*\b", "Damini": r"\bDam(?:a|i?ni)\b",
+    "Dhana": r"\bDhana\b", "Gajakesari": r"\b(?:Gaja)?[Kk]esari\b", "Hamsa": r"\bHamsa\b",
+    "Kahala": r"\bKahala\b", "Kemadruma": r"\bKemadruma\b", "Lakshmi": r"\bLakshmi\b",
+    "Mahabhagya": r"\bMahabhagya\b", "Malavya": r"\bMalavya\b", "Marutha": r"\bMarutha?\b",
+    "Neechabhanga Raja": r"\b[Nn]eecha-?bhanga [Rr]aja", "Obhayachari": r"\b[OU]bh?ayachari\b",
+    "Parijatha": r"\bParijath?a\b", "Parivraja": r"\b(?:Parivraja|San[n]?yasa)\b",
+    "Parvata": r"\bParvath?a\b", "Raja": r"\b(?<!bhanga )(?:R|r)aja ?[Yy]ogas?\b",
+    "Ruchaka": r"\bRuchaka\b", "Sakata": r"\bSakata\b", "Sankha": r"\bS[h]?ankha\b",
+    "Saraswathi": r"\bSaraswath?i\b", "Sasa": r"\bSasa\b",
+    "Subhavesi": r"\b(?:Subha)?[Vv]esi\b", "Vipareeta Raja": r"\bVipareeta\b",
 }
 
 
@@ -96,9 +131,28 @@ def mark(factor: dict, reading) -> str:
     return "opposite" if -want in signs else "named"
 
 
+def mark_shown(factor: dict, reasons) -> tuple[str, bool]:
+    """(mark, both signs shown) for one coded factor against the cited reading's extra reasons."""
+    want, text = (1 if factor["direction"] == "+" else -1), factor["detail"]
+    if factor["type"] == "named_yoga":
+        names = {n for n, rx in _YOGA.items() if re.search(rx, text)}
+        signs = {r.weight for r in reasons if r.kind == "named_yoga" and r.name in names}
+    else:
+        named = _planets(text)
+        signs = {r.weight for r in reasons if r.kind == factor["type"]
+                 and (not named or named & _planets(r.text))}
+    if not signs:
+        return "absent", False
+    if want in signs:
+        return "same", -want in signs
+    return ("opposite" if -want in signs else "named"), False
+
+
 def main() -> None:
     sys.path.insert(0, ".")
+    from app.raman_saab.cited.reasons import display_reasons
     from app.raman_saab.procedure import read_matter
+    from app.raman_saab.procedure.matters import matter_for
     from tests.raman_saab import test_goldens as tg
 
     coded = json.load(open(DIR / "raman_reasons_coded.json", encoding="utf-8"))
@@ -109,6 +163,17 @@ def main() -> None:
     table: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     out: dict[str, list[str]] = {}
     skipped = 0
+    shown_out: dict[str, list[str]] = {}
+    n_shown: list[int] = []
+    by_house: dict[int, list[str]] = collections.defaultdict(list)
+    for m in key.values():
+        if m["chart"] in recs and m["chart"] not in by_house[int(m["house"])]:
+            by_house[int(m["house"])].append(m["chart"])
+
+    def extra(cid: str, house: int, sig: str):
+        ch = charts.get(cid) or charts.setdefault(cid, tg.build_chart(recs[cid]))
+        return display_reasons(ch, house, matter_for(house, sig).key)
+
     for k, v in coded.items():
         facts = v.get("factors") or []
         if not facts:
@@ -120,7 +185,11 @@ def main() -> None:
         ch = charts.get(m["chart"]) or charts.setdefault(m["chart"], tg.build_chart(recs[m["chart"]]))
         reading = read_matter(ch, int(m["house"]), m["sig"], with_timing=False)
         jm = judge.get(k, [])
-        marks = []
+        house, peers = int(m["house"]), by_house[int(m["house"])]
+        mine = extra(m["chart"], house, m["sig"])
+        other = extra(peers[(peers.index(m["chart"]) + 1) % len(peers)], house, m["sig"])
+        n_shown.append(len(mine))
+        marks, shown = [], []
         for i, f in enumerate(facts):
             j = jm[i]["match"] if i < len(jm) else "absent"
             p = mark(f, reading)
@@ -132,19 +201,30 @@ def main() -> None:
             t["either"] += j == "covered" or p == "same"
             t["reader_opposite"] += p == "opposite"
             t["reader_named"] += p == "named"
-        out[k] = marks
+            s, both = mark_shown(f, mine)
+            shown.append(s)
+            t["shown"] += s == "same"
+            t["shown_both"] += both
+            t["shown_opposite"] += s == "opposite"
+            t["chance"] += mark_shown(f, other)[0] == "same"
+            t["any"] += j == "covered" or p == "same" or s == "same"
+        out[k], shown_out[k] = marks, shown
     tot = collections.Counter()
-    print(f"{'type':18}{'n':>5}{'judge':>7}{'reader':>8}{'either':>8}{'r.opp':>7}{'r.named':>9}")
+    cols = (("n", "n"), ("judge", "judge"), ("reader", "reader"), ("either", "either"),
+            ("r.opp", "reader_opposite"), ("r.named", "reader_named"), ("shown", "shown"),
+            ("s.both", "shown_both"), ("s.opp", "shown_opposite"), ("chance", "chance"),
+            ("any", "any"))
+    print(f"{'type':18}" + "".join(f"{h:>8}" for h, _ in cols))
     for t, c in sorted(table.items(), key=lambda kv: -kv[1]["n"]):
         tot.update(c)
-        print(f"{t:18}{c['n']:5}{c['judge']:7}{c['reader']:8}{c['either']:8}"
-              f"{c['reader_opposite']:7}{c['reader_named']:9}")
-    print(f"{'ALL':18}{tot['n']:5}{tot['judge']:7}{tot['reader']:8}{tot['either']:8}"
-          f"{tot['reader_opposite']:7}{tot['reader_named']:9}")
+        print(f"{t:18}" + "".join(f"{c[x]:8}" for _, x in cols))
+    print(f"{'ALL':18}" + "".join(f"{tot[x]:8}" for _, x in cols))
+    print(f"extra reasons shown per matter: mean {sum(n_shown) / len(n_shown):.1f}, "
+          f"most {max(n_shown)}")
     chart_n = tot["n"] - sum(table[t]["n"] for t in NOT_CHART)
     print(f"factors that a chart can carry: {chart_n}; matters skipped (not in pool now): {skipped}")
     json.dump({"by_type": {t: dict(c) for t, c in table.items()}, "total": dict(tot),
-               "chart_factors": chart_n, "skipped_matters": skipped, "marks": out},
+               "chart_factors": chart_n, "skipped_matters": skipped, "marks": out, "shown_marks": shown_out},
               open(OUT, "w", encoding="utf-8"), indent=1)
 
 

@@ -238,3 +238,35 @@ def test_reading_states_the_spread(fdr: reading.CitedReading) -> None:
     assert any(c.spread.kind == sp.BOTH for h in fdr.houses for c in h.counts)
     assert "Both outcomes are indicated" in html
     assert "1 rules" not in html
+
+
+# -- Raman's own order of checks (the procedure reader, shown beside the rules) -----------------
+
+class TestOrderOfChecks:
+    def _reading(self) -> reading.CitedReading:
+        return reading.from_birth("Baseline", "1990-07-15", "12:00", 5.5, 12.97, 77.59,
+                                  stability=False)
+
+    def test_every_house_carries_the_checks_and_verdicts_are_untouched(self) -> None:
+        """Bangalore 1990-07-15 12:00: each house shows the house, lord and Moon steps, and the
+        scored verdicts equal the judge's own (the checks never feed back)."""
+        r = self._reading()
+        for hr in r.houses:
+            assert hr.checks, hr.audit.house
+            for m in hr.checks:
+                steps = [f.step for f in m.factors]
+                assert steps[0] == "house" and "lord" in steps and steps[-1] == "moon"
+            judged = {s.signification: s.verdict
+                      for s in ht.judge_house(r.chart, hr.audit.house).significations}
+            assert {t.matter: t.verdict for t in hr.audit.matters} == judged
+
+    def test_both_renderers_show_the_checks_with_citations_and_the_notice(self) -> None:
+        """Virgo Lagna (lord Mercury): markdown and HTML both print the 1st-lord step, its
+        book line and the notice that this is not a second verdict."""
+        r = self._reading()
+        md, html = reading.to_markdown(r, quotes=False), reading.to_html(r)
+        for text in (md, html):
+            assert "Raman's own order of checks" in text
+            assert "the 1st lord Mercury" in text
+            assert "HTJAH:" in text
+            assert "not a second verdict" in text

@@ -1,0 +1,2844 @@
+{
+ "by_type": {
+  "lord_dignity": {
+   "n": 62,
+   "judge": 28,
+   "reader": 33,
+   "either": 44,
+   "reader_opposite": 6,
+   "reader_named": 22
+  },
+  "lord_association": {
+   "n": 160,
+   "judge": 53,
+   "reader": 93,
+   "either": 113,
+   "reader_opposite": 33,
+   "reader_named": 24
+  },
+  "house_aspects": {
+   "n": 151,
+   "judge": 38,
+   "reader": 74,
+   "either": 83,
+   "reader_opposite": 18,
+   "reader_named": 26
+  },
+  "navamsa": {
+   "n": 144,
+   "judge": 29,
+   "reader": 38,
+   "either": 52,
+   "reader_opposite": 21,
+   "reader_named": 45
+  },
+  "general_maxim": {
+   "n": 20,
+   "judge": 4,
+   "reader": 0,
+   "either": 4,
+   "reader_opposite": 0,
+   "reader_named": 0
+  },
+  "occupants": {
+   "n": 140,
+   "judge": 96,
+   "reader": 62,
+   "either": 109,
+   "reader_opposite": 16,
+   "reader_named": 48
+  },
+  "lord_house": {
+   "n": 134,
+   "judge": 83,
+   "reader": 82,
+   "either": 103,
+   "reader_opposite": 13,
+   "reader_named": 37
+  },
+  "karaka": {
+   "n": 175,
+   "judge": 103,
+   "reader": 147,
+   "either": 156,
+   "reader_opposite": 14,
+   "reader_named": 6
+  },
+  "dasa_timing": {
+   "n": 158,
+   "judge": 0,
+   "reader": 0,
+   "either": 0,
+   "reader_opposite": 0,
+   "reader_named": 0
+  },
+  "hemming": {
+   "n": 53,
+   "judge": 20,
+   "reader": 4,
+   "either": 23,
+   "reader_opposite": 0,
+   "reader_named": 0
+  },
+  "other": {
+   "n": 222,
+   "judge": 29,
+   "reader": 0,
+   "either": 29,
+   "reader_opposite": 0,
+   "reader_named": 0
+  },
+  "other_frame": {
+   "n": 175,
+   "judge": 16,
+   "reader": 89,
+   "either": 96,
+   "reader_opposite": 18,
+   "reader_named": 1
+  },
+  "dusthana_lords": {
+   "n": 42,
+   "judge": 7,
+   "reader": 30,
+   "either": 33,
+   "reader_opposite": 7,
+   "reader_named": 3
+  },
+  "nodes": {
+   "n": 92,
+   "judge": 30,
+   "reader": 52,
+   "either": 55,
+   "reader_opposite": 12,
+   "reader_named": 3
+  },
+  "maraka_longevity": {
+   "n": 27,
+   "judge": 16,
+   "reader": 0,
+   "either": 16,
+   "reader_opposite": 0,
+   "reader_named": 0
+  },
+  "life_fact": {
+   "n": 93,
+   "judge": 0,
+   "reader": 0,
+   "either": 0,
+   "reader_opposite": 0,
+   "reader_named": 0
+  },
+  "named_yoga": {
+   "n": 154,
+   "judge": 28,
+   "reader": 0,
+   "either": 28,
+   "reader_opposite": 0,
+   "reader_named": 0
+  }
+ },
+ "total": {
+  "n": 2002,
+  "judge": 580,
+  "reader": 704,
+  "either": 944,
+  "reader_opposite": 158,
+  "reader_named": 215
+ },
+ "chart_factors": 1751,
+ "skipped_matters": 2,
+ "marks": {
+  "c001_m1": [
+   "named",
+   "same",
+   "named",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c002_m1": [
+   "absent",
+   "named",
+   "absent",
+   "same",
+   "same",
+   "named",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c003_m1": [
+   "named",
+   "opposite",
+   "same",
+   "named",
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c004_m1": [
+   "named",
+   "named",
+   "absent",
+   "named",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "opposite"
+  ],
+  "c005_m1": [
+   "absent",
+   "same",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c006_m1": [
+   "same",
+   "opposite",
+   "same",
+   "opposite",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c007_m1": [
+   "same",
+   "same",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c008_m1": [
+   "named",
+   "named",
+   "same",
+   "opposite",
+   "opposite",
+   "same",
+   "same"
+  ],
+  "c009_m1": [
+   "absent",
+   "named",
+   "absent",
+   "same",
+   "opposite",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c010_m1": [
+   "absent",
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c011_m1": [
+   "absent",
+   "absent",
+   "named",
+   "same",
+   "named",
+   "same"
+  ],
+  "c012_m1": [
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c014_m1": [
+   "same",
+   "opposite",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c015_m1": [
+   "named",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c016_m1": [
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c017_m1": [
+   "opposite",
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c018_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c019_m1": [
+   "same",
+   "absent",
+   "same",
+   "same",
+   "same",
+   "named",
+   "same",
+   "named"
+  ],
+  "c020_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "named",
+   "absent"
+  ],
+  "c021_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "named"
+  ],
+  "c022_m1": [
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c023_m1": [
+   "named",
+   "named",
+   "same"
+  ],
+  "c024_m1": [
+   "opposite",
+   "opposite",
+   "same"
+  ],
+  "c025_m1": [
+   "named",
+   "same",
+   "same",
+   "named",
+   "same",
+   "named",
+   "absent",
+   "same"
+  ],
+  "c026_m1": [
+   "absent",
+   "opposite",
+   "same",
+   "opposite",
+   "named",
+   "same"
+  ],
+  "c027_m1": [
+   "absent",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c028_m1": [
+   "named",
+   "absent",
+   "named",
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "same"
+  ],
+  "c029_m1": [
+   "absent",
+   "named",
+   "same",
+   "named",
+   "same",
+   "same",
+   "same"
+  ],
+  "c030_m1": [
+   "absent",
+   "absent",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c031_m1": [
+   "opposite",
+   "absent",
+   "opposite",
+   "opposite",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c032_m1": [
+   "same",
+   "absent",
+   "named",
+   "same",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c033_m1": [
+   "same",
+   "same",
+   "named",
+   "opposite",
+   "same",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c034_m1": [
+   "named",
+   "absent",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c035_m1": [
+   "same",
+   "named",
+   "opposite",
+   "opposite",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c036_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c037_m1": [
+   "named",
+   "same",
+   "named",
+   "named",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c038_m1": [
+   "absent",
+   "absent",
+   "same",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c039_m1": [
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "same"
+  ],
+  "c040_m1": [
+   "opposite",
+   "named",
+   "same",
+   "same",
+   "same",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c041_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c042_m1": [
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c043_m1": [
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c044_m1": [
+   "opposite",
+   "same",
+   "absent",
+   "same",
+   "named",
+   "absent",
+   "same"
+  ],
+  "c045_m1": [
+   "same",
+   "same",
+   "named",
+   "same",
+   "same",
+   "same"
+  ],
+  "c046_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c047_m1": [
+   "named",
+   "named",
+   "named",
+   "named",
+   "absent",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c048_m1": [
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c049_m1": [
+   "absent",
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c050_m1": [
+   "same",
+   "same",
+   "named",
+   "same",
+   "same"
+  ],
+  "c051_m1": [
+   "same",
+   "same",
+   "absent",
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c052_m1": [
+   "absent",
+   "named",
+   "named",
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c053_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c054_m1": [
+   "absent",
+   "same",
+   "named",
+   "opposite",
+   "same",
+   "same"
+  ],
+  "c055_m1": [
+   "same",
+   "named",
+   "same",
+   "same",
+   "opposite",
+   "opposite",
+   "absent",
+   "opposite",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c056_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c057_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c058_m1": [
+   "opposite",
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "same"
+  ],
+  "c060_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c061_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c062_m1": [
+   "same",
+   "same",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "named"
+  ],
+  "c063_m1": [
+   "same",
+   "same",
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c064_m1": [
+   "same",
+   "opposite",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c065_m1": [
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c066_m1": [
+   "absent",
+   "same",
+   "named",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c067_m1": [
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c068_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent"
+  ],
+  "c069_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c070_m1": [
+   "same",
+   "opposite",
+   "same",
+   "named",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c071_m1": [
+   "same",
+   "same",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c072_m1": [
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c073_m1": [
+   "absent",
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c074_m1": [
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c075_m1": [
+   "same",
+   "same",
+   "named",
+   "named",
+   "absent"
+  ],
+  "c076_m1": [
+   "absent",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c077_m1": [
+   "same",
+   "named",
+   "same",
+   "opposite",
+   "absent",
+   "opposite",
+   "same"
+  ],
+  "c078_m1": [
+   "named",
+   "same",
+   "same",
+   "same",
+   "same"
+  ],
+  "c079_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "opposite"
+  ],
+  "c080_m1": [
+   "named",
+   "opposite",
+   "absent",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c081_m1": [
+   "same",
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c082_m1": [
+   "named",
+   "absent",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c083_m1": [
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c084_m1": [
+   "same",
+   "absent",
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c085_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c086_m1": [
+   "same",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c087_m1": [
+   "named",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "opposite"
+  ],
+  "c088_m1": [
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c089_m1": [
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c090_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c091_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c092_m1": [
+   "absent",
+   "same",
+   "named"
+  ],
+  "c093_m1": [
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c094_m1": [
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c095_m1": [
+   "absent",
+   "same",
+   "named",
+   "absent",
+   "absent",
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c096_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "named",
+   "named",
+   "absent"
+  ],
+  "c097_m1": [
+   "named",
+   "same",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c098_m1": [
+   "same",
+   "absent",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c099_m1": [
+   "same",
+   "absent",
+   "named",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "same"
+  ],
+  "c100_m1": [
+   "absent",
+   "named",
+   "same",
+   "opposite",
+   "same",
+   "absent"
+  ],
+  "c101_m1": [
+   "same",
+   "named",
+   "absent",
+   "same",
+   "opposite",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c102_m1": [
+   "absent",
+   "same",
+   "same",
+   "named",
+   "same",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c103_m1": [
+   "absent",
+   "named",
+   "same",
+   "same",
+   "same",
+   "same",
+   "opposite",
+   "opposite",
+   "absent"
+  ],
+  "c104_m1": [
+   "same",
+   "same",
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c105_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c106_m1": [
+   "opposite",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c107_m1": [
+   "opposite",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "opposite"
+  ],
+  "c108_m1": [
+   "same",
+   "opposite",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c109_m1": [
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c110_m1": [
+   "named",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c111_m1": [
+   "same",
+   "opposite",
+   "absent",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c112_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c113_m1": [
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c114_m1": [
+   "absent",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c115_m1": [
+   "same",
+   "opposite",
+   "same",
+   "absent"
+  ],
+  "c116_m1": [
+   "same",
+   "opposite",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c117_m1": [
+   "same",
+   "same",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c118_m1": [
+   "absent",
+   "same",
+   "opposite",
+   "named",
+   "absent"
+  ],
+  "c119_m1": [
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c120_m1": [
+   "opposite",
+   "absent",
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c121_m1": [
+   "absent",
+   "named",
+   "same",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c122_m1": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c123_m1": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c124_m1": [
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c125_m1": [
+   "named",
+   "same",
+   "opposite",
+   "same",
+   "named",
+   "same",
+   "same"
+  ],
+  "c126_m1": [
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c127_m1": [
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c128_m1": [
+   "named",
+   "absent",
+   "opposite"
+  ],
+  "c129_m1": [
+   "same",
+   "opposite",
+   "named",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c130_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c132_m1": [
+   "same",
+   "absent",
+   "same",
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same"
+  ],
+  "c133_m1": [
+   "named",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "same"
+  ],
+  "c134_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "same"
+  ],
+  "c135_m1": [
+   "same",
+   "same",
+   "named",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "named"
+  ],
+  "c136_m1": [
+   "named",
+   "named",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c137_m1": [
+   "same",
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c138_m1": [
+   "same",
+   "same",
+   "named",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c139_m1": [
+   "same",
+   "same",
+   "opposite",
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c140_m1": [
+   "named",
+   "absent",
+   "named",
+   "same",
+   "opposite",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c141_m1": [
+   "named",
+   "same",
+   "named",
+   "same",
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c142_m1": [
+   "named",
+   "absent",
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "absent",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c143_m1": [
+   "named",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c144_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c145_m1": [
+   "absent",
+   "opposite",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c146_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "opposite"
+  ],
+  "c147_m1": [
+   "absent",
+   "absent"
+  ],
+  "c148_m1": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "opposite"
+  ],
+  "c149_m1": [
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c150_m1": [
+   "absent",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "same"
+  ],
+  "c151_m1": [
+   "named",
+   "absent",
+   "same"
+  ],
+  "c152_m1": [
+   "named",
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c153_m1": [
+   "same",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c154_m1": [
+   "absent",
+   "named",
+   "opposite",
+   "absent"
+  ],
+  "c155_m1": [
+   "same",
+   "absent",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c156_m1": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "named"
+  ],
+  "c157_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "same"
+  ],
+  "c158_m1": [
+   "same",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c159_m1": [
+   "absent",
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c160_m1": [
+   "same",
+   "absent",
+   "named",
+   "absent"
+  ],
+  "c160_m2": [
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c160_m3": [
+   "absent",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c161_m1": [
+   "named",
+   "named",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c161_m2": [
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c161_m3": [
+   "named",
+   "absent",
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c162_m1": [
+   "same",
+   "same",
+   "named",
+   "named",
+   "same",
+   "absent",
+   "same"
+  ],
+  "c162_m4": [
+   "opposite",
+   "opposite",
+   "opposite",
+   "same"
+  ],
+  "c163_m1": [
+   "named",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c163_m2": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c163_m3": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c164_m1": [
+   "named",
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c164_m2": [
+   "same",
+   "absent",
+   "absent",
+   "opposite"
+  ],
+  "c164_m3": [
+   "named",
+   "same",
+   "same"
+  ],
+  "c165_m1": [
+   "named",
+   "same",
+   "absent",
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c165_m2": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c165_m3": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c166_m1": [
+   "absent",
+   "absent"
+  ],
+  "c166_m2": [
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c166_m3": [
+   "named",
+   "absent",
+   "named"
+  ],
+  "c166_m4": [
+   "same",
+   "absent",
+   "absent",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c166_m5": [
+   "same",
+   "opposite",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c167_m1": [
+   "same",
+   "named",
+   "same"
+  ],
+  "c167_m2": [
+   "same",
+   "same",
+   "same"
+  ],
+  "c167_m3": [
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c167_m4": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c167_m5": [
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c168_m1": [
+   "absent",
+   "same",
+   "opposite",
+   "named",
+   "named",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c168_m2": [
+   "same",
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c168_m3": [
+   "same",
+   "same",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c168_m4": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c168_m5": [
+   "named",
+   "absent"
+  ],
+  "c169_m1": [
+   "opposite",
+   "same",
+   "opposite"
+  ],
+  "c169_m2": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c169_m3": [
+   "opposite",
+   "opposite"
+  ],
+  "c169_m4": [
+   "absent",
+   "absent"
+  ],
+  "c170_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c170_m3": [
+   "same",
+   "opposite",
+   "absent",
+   "named",
+   "absent",
+   "opposite",
+   "absent"
+  ],
+  "c170_m4": [
+   "same",
+   "absent",
+   "same",
+   "named",
+   "named",
+   "absent"
+  ],
+  "c171_m1": [
+   "same",
+   "named",
+   "opposite",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c171_m2": [
+   "absent",
+   "absent"
+  ],
+  "c171_m3": [
+   "named",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c172_m1": [
+   "absent",
+   "named",
+   "same",
+   "same",
+   "opposite",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c172_m2": [
+   "opposite",
+   "same",
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c172_m3": [
+   "absent",
+   "absent"
+  ],
+  "c172_m4": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c173_m1": [
+   "same",
+   "same",
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "named"
+  ],
+  "c173_m2": [
+   "absent",
+   "same"
+  ],
+  "c173_m3": [
+   "absent",
+   "absent",
+   "same"
+  ],
+  "c173_m4": [
+   "absent",
+   "same",
+   "named",
+   "same"
+  ],
+  "c173_m5": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "opposite",
+   "absent",
+   "opposite",
+   "absent",
+   "named",
+   "opposite"
+  ],
+  "c174_m1": [
+   "absent",
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c174_m3": [
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c175_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c175_m2": [
+   "opposite",
+   "same",
+   "absent",
+   "named",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c175_m3": [
+   "same",
+   "same"
+  ],
+  "c175_m4": [
+   "opposite",
+   "absent",
+   "named",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c176_m1": [
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c176_m2": [
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c176_m3": [
+   "named",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c176_m4": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c177_m1": [
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c177_m2": [
+   "absent",
+   "named",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c177_m3": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c177_m4": [
+   "absent",
+   "named",
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c177_m5": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c178_m1": [
+   "same",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c178_m2": [
+   "same",
+   "same",
+   "same"
+  ],
+  "c178_m3": [
+   "same"
+  ],
+  "c178_m5": [
+   "same",
+   "absent",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c178_m6": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "opposite",
+   "absent",
+   "absent",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c179_m1": [
+   "opposite",
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "same"
+  ],
+  "c180_m1": [
+   "absent",
+   "absent",
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c180_m2": [
+   "absent",
+   "absent",
+   "opposite",
+   "opposite",
+   "same",
+   "absent"
+  ],
+  "c180_m3": [
+   "named",
+   "absent",
+   "named",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c180_m4": [
+   "named",
+   "same",
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c181_m1": [
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c181_m2": [
+   "same",
+   "same"
+  ],
+  "c182_m1": [
+   "same",
+   "absent",
+   "absent",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c182_m2": [
+   "absent",
+   "absent"
+  ],
+  "c182_m3": [
+   "same",
+   "same",
+   "absent",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c182_m4": [
+   "same",
+   "same",
+   "opposite",
+   "same",
+   "same"
+  ],
+  "c183_m1": [
+   "same",
+   "named",
+   "named",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c183_m2": [
+   "same",
+   "absent",
+   "same",
+   "named"
+  ],
+  "c183_m3": [
+   "opposite",
+   "same",
+   "same",
+   "absent",
+   "named"
+  ],
+  "c183_m4": [
+   "named",
+   "same",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c183_m5": [
+   "absent",
+   "named",
+   "named",
+   "same",
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "named",
+   "absent"
+  ],
+  "c183_m6": [
+   "opposite",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c183_m7": [
+   "same",
+   "absent",
+   "opposite",
+   "absent"
+  ],
+  "c184_m1": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c184_m2": [
+   "same",
+   "absent"
+  ],
+  "c184_m3": [
+   "same",
+   "named",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c184_m4": [
+   "same",
+   "same"
+  ],
+  "c185_m1": [
+   "same",
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c185_m3": [
+   "absent",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c185_m4": [
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c185_m5": [
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c186_m1": [
+   "named",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c186_m2": [
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c186_m3": [
+   "same",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c187_m1": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c187_m4": [
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c188_m1": [
+   "same",
+   "opposite",
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c188_m2": [
+   "absent",
+   "absent"
+  ],
+  "c189_m2": [
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c190_m1": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c190_m2": [
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c190_m3": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c191_m1": [
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c191_m2": [
+   "absent",
+   "absent"
+  ],
+  "c192_m1": [
+   "same",
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c192_m2": [
+   "same",
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c192_m3": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c193_m1": [
+   "absent",
+   "named",
+   "absent",
+   "absent",
+   "opposite",
+   "absent"
+  ],
+  "c193_m2": [
+   "absent",
+   "opposite"
+  ],
+  "c193_m3": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c193_m4": [
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c194_m1": [
+   "same",
+   "opposite",
+   "absent",
+   "absent"
+  ],
+  "c194_m2": [
+   "absent",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c194_m3": [
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c194_m4": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c195_m1": [
+   "same",
+   "same"
+  ],
+  "c195_m2": [
+   "same",
+   "opposite",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c195_m3": [
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c195_m4": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c196_m1": [
+   "absent",
+   "named",
+   "absent",
+   "opposite",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c196_m2": [
+   "absent",
+   "absent"
+  ],
+  "c196_m3": [
+   "same",
+   "absent"
+  ],
+  "c196_m4": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c197_m1": [
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c197_m2": [
+   "absent",
+   "absent",
+   "absent",
+   "opposite"
+  ],
+  "c197_m3": [
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c198_m1": [
+   "absent",
+   "absent",
+   "absent",
+   "same"
+  ],
+  "c199_m1": [
+   "absent",
+   "absent",
+   "opposite",
+   "opposite",
+   "absent"
+  ],
+  "c199_m2": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c200_m1": [
+   "same",
+   "named",
+   "absent",
+   "absent"
+  ],
+  "c200_m2": [
+   "same",
+   "opposite"
+  ],
+  "c200_m3": [
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c200_m4": [
+   "same",
+   "opposite"
+  ],
+  "c201_m1": [
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c201_m2": [
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c201_m3": [
+   "absent",
+   "same",
+   "same",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c202_m1": [
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c202_m2": [
+   "named",
+   "absent",
+   "same",
+   "same"
+  ],
+  "c202_m3": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c203_m1": [
+   "absent"
+  ],
+  "c203_m2": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c203_m3": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c203_m4": [
+   "absent",
+   "absent"
+  ],
+  "c204_m1": [
+   "absent",
+   "same",
+   "opposite",
+   "opposite",
+   "absent"
+  ],
+  "c204_m2": [
+   "same",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c205_m1": [
+   "named",
+   "absent",
+   "named",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c206_m1": [
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c206_m2": [
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c206_m3": [
+   "named",
+   "same",
+   "absent"
+  ],
+  "c207_m1": [
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c207_m2": [
+   "absent",
+   "absent"
+  ],
+  "c208_m1": [
+   "absent",
+   "same",
+   "absent",
+   "absent",
+   "same",
+   "absent"
+  ],
+  "c208_m2": [
+   "same",
+   "same",
+   "opposite",
+   "absent"
+  ],
+  "c208_m3": [
+   "same",
+   "named",
+   "same"
+  ],
+  "c209_m1": [
+   "absent",
+   "absent",
+   "named",
+   "absent",
+   "same"
+  ],
+  "c209_m2": [
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c210_m1": [
+   "same",
+   "opposite",
+   "opposite",
+   "named",
+   "absent"
+  ],
+  "c210_m2": [
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c210_m4": [
+   "same",
+   "same",
+   "absent",
+   "same"
+  ],
+  "c211_m2": [
+   "opposite",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c211_m4": [
+   "absent",
+   "named",
+   "absent"
+  ],
+  "c212_m1": [
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c213_m1": [
+   "named",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c213_m2": [
+   "same",
+   "absent"
+  ],
+  "c213_m3": [
+   "same",
+   "same",
+   "absent"
+  ],
+  "c214_m1": [
+   "same",
+   "named"
+  ],
+  "c214_m2": [
+   "same",
+   "same",
+   "absent",
+   "named",
+   "absent"
+  ],
+  "c215_m1": [
+   "same",
+   "same",
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c215_m2": [
+   "same",
+   "named"
+  ],
+  "c216_m1": [
+   "same",
+   "absent"
+  ],
+  "c216_m2": [
+   "same",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c216_m4": [
+   "absent",
+   "absent",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c217_m2": [
+   "opposite",
+   "same",
+   "same"
+  ],
+  "c217_m3": [
+   "absent",
+   "absent",
+   "same",
+   "absent",
+   "absent"
+  ],
+  "c218_m2": [
+   "absent",
+   "absent"
+  ],
+  "c218_m3": [
+   "same",
+   "same"
+  ],
+  "c219_m1": [
+   "same",
+   "named",
+   "same",
+   "same",
+   "same",
+   "named",
+   "absent"
+  ],
+  "c220_m1": [
+   "opposite",
+   "same",
+   "opposite",
+   "same",
+   "opposite",
+   "absent",
+   "named",
+   "same",
+   "absent"
+  ],
+  "c232_m1": [
+   "same",
+   "same",
+   "named",
+   "absent",
+   "absent",
+   "absent"
+  ],
+  "c234_m1": [
+   "absent",
+   "named",
+   "same",
+   "same",
+   "absent"
+  ],
+  "c235_m1": [
+   "same",
+   "named",
+   "absent"
+  ],
+  "c236_m1": [
+   "absent",
+   "opposite",
+   "same",
+   "same"
+  ],
+  "c237_m1": [
+   "same",
+   "same",
+   "absent"
+  ]
+ }
+}

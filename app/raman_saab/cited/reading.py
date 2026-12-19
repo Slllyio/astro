@@ -8,7 +8,10 @@ For each house it shows, without changing any verdict:
 3. whether each rule's condition survives Raman's Bhava and sandhi devices (``house_audit``);
 4. how the matter was weighed (which clause decided it) and whether it rests on a doubtful rule;
 5. Raman's own conclusions on comparable charts, each with the line where he wrote it;
-6. birth-time stability (the house re-judged at -20 .. +20 minutes).
+6. birth-time stability (the house re-judged at -20 .. +20 minutes);
+7. Raman's own order of checks for each matter of the house (the house, its lord, the karaka,
+   the view from the Moon, each with its Navamsa note), from the procedure reader, a separate
+   instrument that never feeds the verdict.
 
 It is framed as "what Raman's books say about this chart, and why". It is not a forecast, and
 the honesty notice at the top gives the measured figures that say so.
@@ -30,6 +33,9 @@ from app.raman_saab.cited.html import e, page, src_block, v
 from app.raman_saab.for_against import Reason, lean_of
 from app.raman_saab.judges import house_template as ht
 from app.raman_saab.ordinals import ordinal
+from app.raman_saab.procedure import read_matter
+from app.raman_saab.procedure.matters import MATTERS
+from app.raman_saab.procedure.model import MatterReading
 
 SIGNS = ("Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio",
          "Sagittarius", "Capricorn", "Aquarius", "Pisces")
@@ -55,6 +61,20 @@ SOURCES_OF_FIGURES = ("CLAUDE.md (current figure), docs/raman_saab/FIDELITY_FIXE
                       "REAL_OUTCOME_GENERALIZATION.md and PREDICTIVE_RESULTS_2026-11-03.md (real lives)")
 
 
+#: Why the step-by-step checks are shown, and what they are not. Figures:
+#: docs/raman_saab/PROCEDURE_READER_2026-10-25.md (151 of 389, round 2) and
+#: docs/raman_saab/reason_coding/procedure_reader_coverage.json (reasons shown).
+CHECKS_NOTE = (
+    "Raman reads a matter in a fixed order: the house, its lord, the karaka, then the same "
+    "house counted from the Moon, with the Navamsa beside each. The lines below are those "
+    "checks for this chart, each with the line of the book the step rests on. They are shown "
+    "because the rules above carry under a third of the reasons Raman states in his own "
+    "write-ups (580 of 2,002), and with these checks beside them up to 944 are on the page. "
+    "They are evidence to read, not a second verdict: used as a judge, this step-by-step "
+    "conclusion agreed with Raman on 151 of his 389 conclusions, fewer than the rules do.")
+_SIGN_MARK = {1: "+", -1: "-", 0: "o"}
+
+
 @dataclass(frozen=True)
 class MatterCount:
     matter: str
@@ -74,6 +94,7 @@ class HouseReading:
     audit: ha.HouseAudit
     counts: tuple[MatterCount, ...]
     raman: Optional[tuple[str, str, Optional[str]]] = None   # his (verdict, words, where)
+    checks: tuple[MatterReading, ...] = ()     # Raman's order of checks, per matter of the house
 
 
 @dataclass(frozen=True)
@@ -91,6 +112,11 @@ def _counts(chart: RamanChart, house: int) -> tuple[MatterCount, ...]:
     return tuple(MatterCount(s.matter.replace("_", " "), s.verdict, s.n_for, s.n_against,
                              lean_of(s.n_for, s.n_against), s)
                  for s in sp.spreads_for_house(pf))
+
+
+def _checks(chart: RamanChart, house: int) -> tuple[MatterReading, ...]:
+    """The procedure reader's step-by-step checks for every matter of ``house`` (no timing)."""
+    return tuple(read_matter(chart, house, m.key, with_timing=False) for m in MATTERS[house])
 
 
 def spread_summary(r: "CitedReading") -> str:
@@ -114,7 +140,8 @@ def build(chart: RamanChart, *, title: str, birth_line: str = "", stability: boo
                                         corpus.locate(ent.get("verdict_prose", ""), golden))
     span = corpus.discussion_span(golden) if golden else None
     return CitedReading(title, birth_line, chart,
-                        tuple(HouseReading(a, _counts(chart, a.house), raman.get(a.house))
+                        tuple(HouseReading(a, _counts(chart, a.house), raman.get(a.house),
+                                                 _checks(chart, a.house))
                               for a in audits), gid, span)
 
 
@@ -174,6 +201,44 @@ def _rule_html(r: ha.RuleCheck) -> str:
             f"{e(cond)}.</small></div>{src_block(p, r.citation, label='Raman')}</div>")
 
 
+def _checks_html(hr: HouseReading) -> str:
+    if not hr.checks:
+        return ""
+    out = ["<h3>Raman's own order of checks</h3>", f"<p class=mute><small>{e(CHECKS_NOTE)}</small></p>"]
+    for m in hr.checks:
+        out.append(f"<div class=card><b>{e(m.label)}</b>"
+                   + (f" <small>(karaka {e(m.karaka)}: {e(m.karaka_note)})</small>" if m.karaka else ""))
+        for f in m.factors:
+            out.append(f"<p><b>{e(f.subject)}</b>: {e(f.grade)}"
+                       + (f" <small>({e(f.note)})</small>" if f.note else "") + "</p><ul>")
+            out += [f"<li>[{_SIGN_MARK.get(i.weight, 'o')}] {e(i.substep)}: {e(i.text)} "
+                    f"<span class=pill>{e(i.cite)}</span>"
+                    + (" <small>(convention, not a printed rule)</small>" if i.basis == "convention" else "")
+                    + "</li>" for i in f.items]
+            out.append(f"<li>Navamsa: {e(f.navamsa_note)}</li></ul>")
+        c = m.conclusion
+        out.append(f"<p><small>Step-by-step conclusion (not the verdict above): {e(c.sentence)} "
+                   f"{e(c.rule)} <span class=pill>{e(c.rule_cite)}</span></small></p></div>")
+    return "\n".join(out)
+
+
+def _checks_md(hr: HouseReading) -> list[str]:
+    if not hr.checks:
+        return []
+    out = ["", "**Raman's own order of checks**", "", f"> {CHECKS_NOTE}"]
+    for m in hr.checks:
+        out += ["", f"*{m.label}*" + (f" (karaka {m.karaka}: {m.karaka_note})" if m.karaka else ""), ""]
+        for f in m.factors:
+            out.append(f"- **{f.subject}**: {f.grade}" + (f" ({f.note})" if f.note else ""))
+            out += [f"  - [{_SIGN_MARK.get(i.weight, 'o')}] {i.substep}: {i.text} ({i.cite}"
+                    + ("; convention, not a printed rule" if i.basis == "convention" else "") + ")"
+                    for i in f.items]
+            out.append(f"  - Navamsa: {f.navamsa_note}")
+        c = m.conclusion
+        out.append(f"- Step-by-step conclusion (not the verdict above): {c.sentence} {c.rule} ({c.rule_cite})")
+    return out
+
+
 def _house_html(hr: HouseReading) -> str:
     a = hr.audit
     out = [f"<h2 id=h{a.house}>The {ordinal(a.house)} house <small>(lord {e(a.lord)})</small></h2>"]
@@ -212,6 +277,7 @@ def _house_html(hr: HouseReading) -> str:
             line += f" Without the doubtful rules: {v(t.robust_verdict)}."
         out.append(f"<li>{line}</li>")
     out.append("</ul>")
+    out.append(_checks_html(hr))
     if a.precedents or a.similar:
         out.append("<h3>What Raman concluded on comparable charts</h3>")
     if a.precedents:
@@ -299,6 +365,7 @@ def to_markdown(r: CitedReading, *, quotes: bool = True) -> str:
                 out.append("  > " + " ".join(p["text"].split()))
         out += ["", "**How it was weighed**", ""]
         out += [f"- {t.matter.replace('_', ' ')}: {t.verdict}. {t.clause}" for t in a.matters]
+        out += _checks_md(hr)
         if a.similar:
             out += ["", "**Raman on the most similar of his charts**", ""]
             for s in a.similar:

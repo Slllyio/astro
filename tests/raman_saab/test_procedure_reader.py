@@ -206,12 +206,17 @@ class TestGuardAndSerialisation:
 
 
 class TestIndependence:
-    """The reader is a separate instrument: nothing outside it imports it."""
+    """The reader is a separate instrument: only display code outside it imports it."""
 
     def test_no_module_outside_the_package_imports_the_reader(self) -> None:
-        """Only the package, its CLI, its measurement tool and this test import it."""
+        """Only the package, its measurement tools, these tests and the cited reading (display,
+        user decision 2026-12-19) import it; no judge or doctrine module does."""
         pat = re.compile(r"(from|import)\s+app\.raman_saab\.procedure(\.|\s|$)", re.M)
         allowed = {_ROOT / "tools" / "raman_saab" / "procedure_reader_measure.py",
+                   _ROOT / "tools" / "raman_saab" / "reason_coverage.py",
+                   _ROOT / "app" / "raman_saab" / "cited" / "reading.py",
+                   _ROOT / "app" / "raman_saab" / "cited" / "reasons.py",
+                   _ROOT / "tests" / "raman_saab" / "cited" / "test_reasons.py",
                    Path(__file__).resolve()}
         pkg = _ROOT / "app" / "raman_saab" / "procedure"
         offenders = []

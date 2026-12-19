@@ -11,7 +11,9 @@ For each house it shows, without changing any verdict:
 6. birth-time stability (the house re-judged at -20 .. +20 minutes);
 7. Raman's own order of checks for each matter of the house (the house, its lord, the karaka,
    the view from the Moon, each with its Navamsa note), from the procedure reader, a separate
-   instrument that never feeds the verdict.
+   instrument that never feeds the verdict;
+8. the further reasons his books print for the matter (named yogas, hemming, the natural aspect of
+   Jupiter, the Navamsa), from ``cited/reasons.py``, which no judge reads.
 
 It is framed as "what Raman's books say about this chart, and why". It is not a forecast, and
 the honesty notice at the top gives the measured figures that say so.
@@ -30,6 +32,7 @@ from app.raman_saab import house_audit as ha
 from app.raman_saab.chart.model import RamanChart
 from app.raman_saab.cited import corpus, spread as sp
 from app.raman_saab.cited.html import e, page, src_block, v
+from app.raman_saab.cited.reasons import APPLIED, CONVENTION, DisplayReason, display_reasons
 from app.raman_saab.for_against import Reason, lean_of
 from app.raman_saab.judges import house_template as ht
 from app.raman_saab.ordinals import ordinal
@@ -72,6 +75,20 @@ CHECKS_NOTE = (
     "write-ups (580 of 2,002), and with these checks beside them up to 944 are on the page. "
     "They are evidence to read, not a second verdict: used as a judge, this step-by-step "
     "conclusion agreed with Raman on 151 of his 389 conclusions, fewer than the rules do.")
+#: Figures: docs/raman_saab/REASON_COVERAGE_2026-12-19.md (second table).
+MORE_NOTE = (
+    "Further reasons Raman's books give for this matter: named yogas carried to what their "
+    "printed results name, hemming, Jupiter's aspect read by his nature, and the Navamsa. They "
+    "did not enter the verdict. With them, up to 1,143 of Raman's 2,002 stated reasons have a "
+    "matching line on the page (944 before). That is an upper estimate: the match is by planet and "
+    "direction. These lines match 295 of his reasons on the right chart, and 169 when they are "
+    "taken from a different chart, so a good part of the gain is what any chart would show. "
+    "The Navamsa lines are the weakest of the set.")
+_KIND_LABEL = {"named_yoga": "Yogas", "hemming": "Hemming", "house_aspects": "Aspects on the house",
+               "lord_association": "Company of the lord", "navamsa": "Navamsa",
+               "other": "Other printed statements"}
+_BASIS_NOTE = {CONVENTION: "the threshold or tally is ours, not his",
+               APPLIED: "from one of his worked charts, not a general rule"}
 _SIGN_MARK = {1: "+", -1: "-", 0: "o"}
 
 
@@ -95,6 +112,7 @@ class HouseReading:
     counts: tuple[MatterCount, ...]
     raman: Optional[tuple[str, str, Optional[str]]] = None   # his (verdict, words, where)
     checks: tuple[MatterReading, ...] = ()     # Raman's order of checks, per matter of the house
+    more: tuple[tuple[str, tuple[DisplayReason, ...]], ...] = ()   # (matter, further reasons)
 
 
 @dataclass(frozen=True)
@@ -119,6 +137,11 @@ def _checks(chart: RamanChart, house: int) -> tuple[MatterReading, ...]:
     return tuple(read_matter(chart, house, m.key, with_timing=False) for m in MATTERS[house])
 
 
+def _more(chart: RamanChart, house: int) -> tuple[tuple[str, tuple[DisplayReason, ...]], ...]:
+    """The further printed reasons for every matter of ``house`` (display only)."""
+    return tuple((m.label, display_reasons(chart, house, m.key)) for m in MATTERS[house])
+
+
 def spread_summary(r: "CitedReading") -> str:
     """The chart-level uncertainty line (``spread.summary``) for this reading."""
     return sp.summary(tuple(c.spread for h in r.houses for c in h.counts if c.spread is not None))
@@ -141,7 +164,7 @@ def build(chart: RamanChart, *, title: str, birth_line: str = "", stability: boo
     span = corpus.discussion_span(golden) if golden else None
     return CitedReading(title, birth_line, chart,
                         tuple(HouseReading(a, _counts(chart, a.house), raman.get(a.house),
-                                                 _checks(chart, a.house))
+                                                 _checks(chart, a.house), _more(chart, a.house))
                               for a in audits), gid, span)
 
 
@@ -239,6 +262,41 @@ def _checks_md(hr: HouseReading) -> list[str]:
     return out
 
 
+def _by_kind(reasons: tuple[DisplayReason, ...]) -> list[tuple[str, list[DisplayReason]]]:
+    return [(label, got) for kind, label in _KIND_LABEL.items()
+            if (got := [r for r in reasons if r.kind == kind])]
+
+
+def _more_html(hr: HouseReading) -> str:
+    if not hr.more:
+        return ""
+    out = ["<h3>More of what Raman counts</h3>", f"<p class=mute><small>{e(MORE_NOTE)}</small></p>"]
+    for label, reasons in hr.more:
+        out.append(f"<div class=card><b>{e(label)}</b>")
+        for kind, rows in _by_kind(reasons):
+            out.append(f"<p>{e(kind)}</p><ul>")
+            out += [f"<li>[{_SIGN_MARK[r.weight]}] {e(r.text)} <span class=pill>{e(r.cite)}</span>"
+                    + (f" <small>({e(_BASIS_NOTE[r.basis])})</small>" if r.basis in _BASIS_NOTE else "")
+                    + "</li>" for r in rows]
+            out.append("</ul>")
+        out.append(("" if reasons else "<p class=mute>None for this matter.</p>") + "</div>")
+    return "\n".join(out)
+
+
+def _more_md(hr: HouseReading) -> list[str]:
+    if not hr.more:
+        return []
+    out = ["", "**More of what Raman counts**", "", f"> {MORE_NOTE}"]
+    for label, reasons in hr.more:
+        out += ["", f"*{label}*" + ("" if reasons else ": none for this matter"), ""]
+        for kind, rows in _by_kind(reasons):
+            out.append(f"- {kind}")
+            out += [f"  - [{_SIGN_MARK[r.weight]}] {r.text} ({r.cite}"
+                    + (f"; {_BASIS_NOTE[r.basis]}" if r.basis in _BASIS_NOTE else "") + ")"
+                    for r in rows]
+    return out
+
+
 def _house_html(hr: HouseReading) -> str:
     a = hr.audit
     out = [f"<h2 id=h{a.house}>The {ordinal(a.house)} house <small>(lord {e(a.lord)})</small></h2>"]
@@ -278,6 +336,7 @@ def _house_html(hr: HouseReading) -> str:
         out.append(f"<li>{line}</li>")
     out.append("</ul>")
     out.append(_checks_html(hr))
+    out.append(_more_html(hr))
     if a.precedents or a.similar:
         out.append("<h3>What Raman concluded on comparable charts</h3>")
     if a.precedents:
@@ -365,7 +424,7 @@ def to_markdown(r: CitedReading, *, quotes: bool = True) -> str:
                 out.append("  > " + " ".join(p["text"].split()))
         out += ["", "**How it was weighed**", ""]
         out += [f"- {t.matter.replace('_', ' ')}: {t.verdict}. {t.clause}" for t in a.matters]
-        out += _checks_md(hr)
+        out += _checks_md(hr) + _more_md(hr)
         if a.similar:
             out += ["", "**Raman on the most similar of his charts**", ""]
             for s in a.similar:

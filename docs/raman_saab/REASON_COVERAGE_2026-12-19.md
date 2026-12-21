@@ -123,7 +123,132 @@ in Venus's sign (two matches, both on that chart).
    one-off readings of a single chart, or sums of other factors, and are not encodable as rules.
 
 Each cited passage was opened and compared with the wording of its item; three items were
-reworded because they said more than the lines do. No second reader has reviewed them.
+reworded because they said more than the lines do. (A second reader has since reviewed them:
+see the third round.)
 
 Side finding: the order-of-checks block cites `HTJAH:` without a volume, which the source viewer
 cannot open. The new items use `HTJAH-I:` and `HTJAH-II:`, which it can.
+
+# Third round, 2026-12-21: second review, wrong-chart control, the opposite readings
+
+**Quote the difference, not the raw count.** The step-by-step checks and the extra reasons match
+**948** of Raman's 2,002 stated reasons on the right chart, with the right direction. Taken from
+other people's charts they still match **495**. What they say about the chart in hand is the
+difference: **453 of 2,002 (23%)**. The raw count that also includes the rules is 1,133.
+
+## The control
+
+`tools/raman_saab/reason_coverage.py` now runs it every time. Method, committed before its first
+run: for each matter, 25 other charts are drawn with a fixed seed (20261221), never one with the
+same birth moment; the reader and the extra reasons are read on them and matched to Raman's
+reasons for the real chart with the same rule; the average is subtracted. The judge's column
+(580) was matched by hand, so it cannot be controlled and is left out of the difference.
+
+| kind of reason | stated | raw, start | raw, now | right, start | right, now | wrong chart, now | difference, start | difference, now |
+|---|---|---|---|---|---|---|---|---|
+| lord's house | 134 | 103 | 105 | 82 | 91 | 15 | 68 | 76 |
+| aspects on the house | 151 | 113 | 113 | 108 | 108 | 40 | 67 | 68 |
+| lord's associations | 160 | 123 | 123 | 106 | 106 | 51 | 55 | 55 |
+| occupants | 140 | 109 | 109 | 62 | 62 | 11 | 51 | 51 |
+| from the Moon and other frames | 175 | 96 | 96 | 89 | 89 | 46 | 43 | 43 |
+| named yogas | 154 | 91 | 79 | 76 | 63 | 28 | 44 | 35 |
+| lord's dignity | 62 | 44 | 44 | 33 | 33 | 3 | 30 | 30 |
+| hemming | 53 | 49 | 49 | 49 | 49 | 21 | 28 | 28 |
+| nodes | 92 | 55 | 55 | 52 | 52 | 35 | 17 | 17 |
+| dusthana lords | 42 | 33 | 33 | 30 | 30 | 13 | 17 | 17 |
+| karaka | 175 | 156 | 157 | 147 | 149 | 134 | 15 | 15 |
+| Navamsa | 144 | 107 | 107 | 102 | 102 | 88 | 14 | 14 |
+| other planet readings | 222 | 44 | 43 | 16 | 14 | 11 | 4 | 3 |
+| timing, life facts, maraka, maxims | 298 | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
+| **All** | **2,002** | **1,143** | **1,133** | **952** | **948** | **495** | **455** | **453** |
+
+The extra reasons alone: 295 matched against 174 at the start, 293 against 172 now; difference
+121 both times. So this round did not raise the figure. It removed matches that the text did not
+support and replaced them with ones it does. The karaka and Navamsa rows are mostly what any
+chart would show.
+
+## Second review
+
+Read-only reviewers saw only each claim, its direction and the cited lines, not the engine's
+output or these figures.
+
+| | supported | partly | wrong line | not supported | direction wrong |
+|---|---|---|---|---|---|
+| first pass, all 66 items | 39 | 27 | 0 | 0 | 0 |
+| second pass, 27 reworded or new items | 17 | 9 | 0 | 1 | 0 |
+
+What was done with the partly supported ones:
+
+* **Removed**: "profession" from the Malavya and Hamsa yogas, "education" from Budha-Aditya,
+  "gains" from Lakshmi, "wealth" from the dwirdwadasa line, "fortune" from the raja yogas, the
+  house free of malefics (his chart for it ends with the house weak), Adhi's health and long life
+  when fewer than three benefics form it.
+* **Condition restored**: Sasa and the Moon, Sakata "often nominal", Bandhana's two reliefs, the
+  Sun's combustion in the ascetic yogas, Chandra-Mangala's uncancelled debility.
+* **Better passage**: raja yogas and position (3HCC:8437-8440; he heads the section in the
+  10th-house chapter "Combinations for Political Power", HTJAH-I:15631), hemming (HTJAH-I:4211-4212,
+  2720-2721, 1839-1841, 15019-15020 instead of a glossary), Neechabhanga (HTJAH-I:16152-16181).
+* **Marked as one chart's reading**: Jupiter by nature, the Navamsa place of a planet, all
+  hemming of a house or planet, the wavering mind of a movable Moon.
+* **From the second pass**: the karaka in the 11th was re-cited, because the first passage only
+  names the place; a lord in the 11th was re-cited to NH:9340-9342; the 7th lord in the 12th from
+  the 7th was removed, because Raman only says to mark it.
+
+These last corrections were checked by me against the text, not by a third blind pass.
+
+## The opposite readings
+
+47 at the start, 45 after the review fixes, 47 now: the new house-of-loss line settled one (NH 21) and
+the new 11th-house lines brought three (HTJAH-I h5_18, NH 37, NH 74), where Raman's stated reason is a
+different factor of the same planet. The 45 were classed one by one. **None is a reader bug.**
+
+| what is behind it | count | where |
+|---|---|---|
+| Raman signs one planet in the Navamsa (or counts Navamsas gained, or reads from the Moon); our line is the netted company of the house or lord, or another planet | 24 | HTJAH-I charts 18, 40, 43, 44, 45, 52 (twice), 61, h5_16; HTJAH-II h11_05, h11_12; NH 19, 23, 26, 29, 30, 31, 35, 45, 47, 59, 65, 67, 75 |
+| his reason is a malefic on the lord; ours is Jupiter on the same lord, so both can be true | 8 | HTJAH-I 10, 57, h5_08; HTJAH-II 74, 78, h12_04, h12_09; NH 19 |
+| he names Jupiter among several planets and the code gives the whole one sign | 4 | HTJAH-I 45, h5_05; HTJAH-II h7_01; NH 28 |
+| he reads Jupiter by his lordship | 3 | HTJAH-I 42; HTJAH-II h9_06, h9_07 |
+| an unrelated planet remark matched by planet name | 4 | NH 29 (twice), 45, 55 |
+| a special condition on a yoga | 2 | NH 21, 58 |
+
+* **Fixed**: NH 21. A raja yoga of the 9th and 10th lords in the 12th is now shown as lost to
+  "the house of loss" (NH:5684-5688).
+* **Tested and held**: showing Jupiter without a sign wherever he is a malefic by lordship. The
+  opposites fall from 45 to 30, but the difference falls from 444 to 432, and Raman does count
+  him for good in most of those charts. The line already says it is to be set against his lordship.
+* In NH 58 Raman lets Ketu spoil Gajakesari. That is one chart, so it is not made a rule.
+
+## Navamsa
+
+Two narrower versions built from how he signs his 144 Navamsa reasons were measured: only one-kind
+company, dignity, vargottama and the lord's bad places (difference 12.2), and the present lines
+without the good places (11.1). The present block gives 13.8, so **neither was kept**. This row
+stays the weakest: a wrong chart matches 88 of the 102.
+
+## Specific planet readings
+
+The 193 missing ones were all read. No new general rule came out of them.
+
+* Already in the engine: Lagna lord in the 2nd with the 2nd lord in the 11th (HTJAH house 2, no. 32).
+* Held, only in worked charts: averaging the planets in the 11th and 12th to count elder brothers
+  (HTJAH-I:16624-16673; counted differently in each of the three charts), Lagna lord in the Lagna
+  in a fixed sign against living abroad (HTJAH-I:13446), Mars in the 6th to 8th for coverture.
+* The rest are one-chart remarks: star lords, sums such as "all three factors are strong",
+  planet characters, sign characters.
+
+## Karaka, nodes, lord's house, occupants
+
+* **Lord's house: two readings added.** The lord in the 11th, an upachaya, counted for him
+  (NH:9340-9342; the karaka likewise, HTJAH-I:18515-18517), and the 5th or 9th lord in the 12th
+  from his own house, "the house of loss" (HTJAH-I:5616-5617, 9173-9174). Difference 68 to 76.
+  Left out: the lords of 6, 8, 11 and 12, the 7th lord in the 11th (more than one marriage,
+  HTJAH-I:8023), and the 3rd and 6th as good places, which he usually counts against the planet.
+* **Why these were unsigned before**: the step-by-step reader gives no weight to a lord in the
+  2nd, 3rd or 11th, because no general rule for them is printed. The printed results of each lord
+  in each house are already on the page as rules, mostly described without a sign.
+* **Occupants, held.** 48 are named without a sign: the planet falls in another house by degree
+  than by sign, or he is good by nature and bad by lordship. Raman balances these case by case.
+* **Nodes, held.** Rahu in the 3rd, 6th or 11th is printed as good only against early death
+  (HTJAH-I:9813-9814). In his own charts he signs Rahu in the 3rd against the matter 14 times of 16.
+* **Karaka, held.** Its 14 opposites come from the same balance of nature and lordship. A wrong
+  chart matches 134 of the 149, so there is little to gain here.

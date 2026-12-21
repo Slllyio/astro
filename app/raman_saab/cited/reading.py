@@ -72,20 +72,22 @@ CHECKS_NOTE = (
     "house counted from the Moon, with the Navamsa beside each. The lines below are those "
     "checks for this chart, each with the line of the book the step rests on. They are shown "
     "because the rules above carry under a third of the reasons Raman states in his own "
-    "write-ups (580 of 2,002), and with these checks beside them up to 944 are on the page. "
+    "write-ups (580 of 2,002, matched by hand). "
     "They are evidence to read, not a second verdict: used as a judge, this step-by-step "
     "conclusion agreed with Raman on 151 of his 389 conclusions, fewer than the rules do.")
-#: Figures: docs/raman_saab/REASON_COVERAGE_2026-12-19.md (second table).
+#: Figures: docs/raman_saab/REASON_COVERAGE_2026-12-19.md ("Third round").
 MORE_NOTE = (
     "Further reasons Raman's books give for this matter: named yogas carried to what their "
-    "printed results name, hemming, Jupiter's aspect read by his nature, and the Navamsa. They "
-    "did not enter the verdict. With them, up to 1,143 of Raman's 2,002 stated reasons have a "
-    "matching line on the page (944 before). That is an upper estimate: the match is by planet and "
-    "direction. These lines match 295 of his reasons on the right chart, and 169 when they are "
-    "taken from a different chart, so a good part of the gain is what any chart would show. "
-    "The Navamsa lines are the weakest of the set.")
+    "printed results name, hemming, Jupiter's aspect read by his nature, the place of the lord "
+    "and karaka, and the Navamsa. They did not enter the verdict. How much the checks and these "
+    "lines together say about this chart in particular: of the 2,002 reasons Raman states for "
+    "his own charts they match 948 with the right direction, and 495 when they are taken from "
+    "other people's charts, so the real gain is the difference, 453. (Counting the rules above as "
+    "well, 1,133 have a matching line; that figure has no such control.) The Navamsa lines are the "
+    "weakest of the set.")
 _KIND_LABEL = {"named_yoga": "Yogas", "hemming": "Hemming", "house_aspects": "Aspects on the house",
-               "lord_association": "Company of the lord", "navamsa": "Navamsa",
+               "lord_association": "Company of the lord", "lord_house": "Place of the lord",
+               "karaka": "Place of the karaka", "navamsa": "Navamsa",
                "other": "Other printed statements"}
 _BASIS_NOTE = {CONVENTION: "the threshold or tally is ours, not his",
                APPLIED: "from one of his worked charts, not a general rule"}

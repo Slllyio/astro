@@ -109,15 +109,15 @@
    "either": 103,
    "reader_opposite": 13,
    "reader_named": 37,
-   "shown": 0,
+   "shown": 10,
    "shown_both": 0,
-   "shown_opposite": 0,
-   "right": 82,
-   "shown_wrong": 0.0,
-   "wrong": 13.559999999999887,
-   "any": 103,
-   "gain": 68.44000000000011,
-   "shown_gain": 0.0
+   "shown_opposite": 2,
+   "right": 91,
+   "shown_wrong": 1.3600000000000005,
+   "wrong": 14.879999999999859,
+   "any": 105,
+   "gain": 76.12000000000015,
+   "shown_gain": 8.639999999999999
   },
   "karaka": {
    "n": 175,
@@ -126,15 +126,15 @@
    "either": 156,
    "reader_opposite": 14,
    "reader_named": 6,
-   "shown": 0,
+   "shown": 4,
    "shown_both": 0,
-   "shown_opposite": 0,
-   "right": 147,
-   "shown_wrong": 0.0,
-   "wrong": 132.20000000000798,
-   "any": 156,
-   "gain": 14.799999999992025,
-   "shown_gain": 0.0
+   "shown_opposite": 1,
+   "right": 149,
+   "shown_wrong": 3.400000000000002,
+   "wrong": 133.68000000000768,
+   "any": 157,
+   "gain": 15.31999999999232,
+   "shown_gain": 0.5999999999999979
   },
   "dasa_timing": {
    "n": 158,
@@ -279,15 +279,15 @@
    "either": 28,
    "reader_opposite": 0,
    "reader_named": 0,
-   "shown": 62,
+   "shown": 63,
    "shown_both": 0,
-   "shown_opposite": 2,
-   "right": 62,
-   "shown_wrong": 28.399999999999572,
-   "wrong": 28.399999999999572,
+   "shown_opposite": 1,
+   "right": 63,
+   "shown_wrong": 28.07999999999958,
+   "wrong": 28.07999999999958,
    "any": 79,
-   "gain": 33.60000000000043,
-   "shown_gain": 33.60000000000043
+   "gain": 34.92000000000042,
+   "shown_gain": 34.92000000000042
   }
  },
  "total": {
@@ -297,15 +297,15 @@
   "either": 944,
   "reader_opposite": 158,
   "reader_named": 215,
-  "shown": 278,
+  "shown": 293,
   "shown_both": 74,
-  "shown_opposite": 45,
-  "right": 936,
-  "shown_wrong": 167.6400000000009,
-  "wrong": 492.4000000000067,
-  "any": 1130,
-  "gain": 443.5999999999933,
-  "shown_gain": 110.35999999999908
+  "shown_opposite": 47,
+  "right": 948,
+  "shown_wrong": 172.08000000000095,
+  "wrong": 494.88000000000636,
+  "any": 1133,
+  "gain": 453.11999999999364,
+  "shown_gain": 120.91999999999908
  },
  "chart_factors": 1751,
  "skipped_matters": 2,
@@ -3070,7 +3070,7 @@
   ],
   "c008_m1": [
    "absent",
-   "absent",
+   "same",
    "absent",
    "absent",
    "same",
@@ -3084,7 +3084,7 @@
    "absent",
    "absent",
    "same",
-   "absent",
+   "same",
    "same"
   ],
   "c010_m1": [
@@ -3230,7 +3230,7 @@
   "c027_m1": [
    "absent",
    "absent",
-   "absent",
+   "same",
    "same",
    "absent",
    "absent",
@@ -3258,7 +3258,7 @@
   "c030_m1": [
    "absent",
    "same",
-   "absent",
+   "same",
    "absent",
    "absent",
    "absent",
@@ -3327,7 +3327,7 @@
    "absent",
    "absent",
    "opposite",
-   "absent",
+   "same",
    "absent",
    "absent"
   ],
@@ -3511,7 +3511,7 @@
    "absent",
    "same",
    "same",
-   "absent",
+   "same",
    "absent",
    "absent"
   ],
@@ -3528,7 +3528,7 @@
    "absent",
    "absent",
    "absent",
-   "absent",
+   "same",
    "absent",
    "absent",
    "absent",
@@ -3662,7 +3662,7 @@
   "c075_m1": [
    "absent",
    "absent",
-   "absent",
+   "opposite",
    "same",
    "absent"
   ],
@@ -4199,7 +4199,7 @@
   "c135_m1": [
    "absent",
    "absent",
-   "absent",
+   "same",
    "absent",
    "absent",
    "same",
@@ -4439,7 +4439,7 @@
    "absent"
   ],
   "c161_m2": [
-   "absent",
+   "same",
    "absent",
    "absent",
    "absent",
@@ -4605,7 +4605,7 @@
   ],
   "c168_m2": [
    "absent",
-   "absent",
+   "opposite",
    "same",
    "absent",
    "absent"
@@ -4859,7 +4859,7 @@
   ],
   "c177_m2": [
    "same",
-   "absent",
+   "same",
    "absent",
    "absent",
    "absent"
@@ -4946,7 +4946,7 @@
   "c180_m1": [
    "absent",
    "absent",
-   "absent",
+   "same",
    "same",
    "absent",
    "absent",
@@ -4967,7 +4967,7 @@
    "absent",
    "absent",
    "absent",
-   "absent",
+   "same",
    "same",
    "same",
    "absent",
@@ -5055,7 +5055,7 @@
   ],
   "c183_m5": [
    "absent",
-   "absent",
+   "same",
    "absent",
    "absent",
    "absent",
@@ -5179,7 +5179,7 @@
   "c189_m2": [
    "absent",
    "absent",
-   "opposite",
+   "same",
    "absent"
   ],
   "c190_m1": [
@@ -5306,7 +5306,7 @@
   ],
   "c196_m1": [
    "same",
-   "absent",
+   "same",
    "absent",
    "absent",
    "same",
@@ -5539,7 +5539,7 @@
    "absent"
   ],
   "c210_m4": [
-   "absent",
+   "opposite",
    "absent",
    "absent",
    "absent"

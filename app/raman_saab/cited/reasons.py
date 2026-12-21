@@ -94,9 +94,9 @@ YOGA_SHOWN: Final[dict[str, tuple[str, tuple[_Row, ...]]]] = {
         (("self", "wealth", "profession"), 1,
          "wealth, prosperity, liberality, head of a town or village", "3HCC:1857-1859"),)),
     "Y.SUNAPHA": ("Sunapha", (
-        (("wealth",), 1, "self-earned property", "3HCC:1155-1156"),
+        (("wealth",), 1, "self-earned property", "3HCC:1151-1156"),
         (("self", "profession"), 1, "a ruler or his equal, intelligent, of good reputation",
-         "3HCC:1155-1156"))),
+         "3HCC:1151-1156"))),
     "Y.ANAPHA": ("Anapha", (
         (("self",), 1, "fine appearance, good reputation, generosity", "3HCC:1252-1255"),)),
     "Y.AMALA": ("Amala", (
@@ -195,7 +195,8 @@ def _moon_yogas(chart: RamanChart, matter: str, fired: frozenset[str]) -> list[D
     if "Y.CHANDRAMANGALA" in fired and not any(
             dignity(n, chart) == "debil" and not gr.raman_neecha_bhanga(n, chart) for n in pair):
         if matter == "wealth":
-            out.append(_yoga("Chandra-Mangala", ((), 1, "generally bright results in finances",
+            out.append(_yoga("Chandra-Mangala", ((), 1, "generally bright results in finances, both planets being free of "
+                                                 "uncancelled debility",
                                                  "HTJAH-I:2893-2896")))
         at = {"wealth": 2, "fortune": 9, "profession": 10, "gains": 11}.get(matter)
         if at in (h["Moon"], h["Mars"]):
@@ -306,6 +307,13 @@ def _named_yogas(chart: RamanChart, matter: str) -> list[DisplayReason]:
         out.append(DisplayReason("named_yoga", f"{y.name}: {y.effect}", 1,
                                  f"{y.source.work}:{y.source.line}", PRINTED, "Vipareeta Raja"))
     if matter == "profession":
+        both = {gr.lord_of(chart, 9), gr.lord_of(chart, 10)}
+        if len(both) == 2 and all(n in chart.planets and chart.planets[n].rasi_house == 12
+                                  for n in both):
+            out = [r for r in out if r.name != "Raja"]
+            out.append(_yoga("Raja", ((), -1, "the lords of the 9th and 10th join, but in the "
+                                      "12th, the house of loss: the yoga's indications disappear",
+                                      "NH:5684-5688"), basis=APPLIED))
         for n in _strong_neecha_bhanga(chart):
             out.append(_yoga("Neechabhanga Raja", ((), 1, "men from humble ranks who rise",
                                                    "HTJAH-I:16152-16181"),
@@ -342,7 +350,7 @@ def _hemming(chart: RamanChart, house: int, bodies: dict[str, str]) -> list[Disp
             by = _flankers(chart, at, group)
             if by and not (who == "the Lagna" and house == 1):
                 out.append(DisplayReason("hemming", f"{who} is hemmed between the {word} {by}",
-                                         sign, cite, PRINTED if cite.endswith("4212") else APPLIED))
+                                         sign, cite, APPLIED))
     return out
 
 
@@ -465,6 +473,35 @@ def _general(chart: RamanChart, matter: str) -> list[DisplayReason]:
     return out
 
 
+# -- 7. the place of the lord: the house of loss, the house of growth ---------------------------
+
+def _own_loss(chart: RamanChart, house: int, lord: str) -> list[DisplayReason]:
+    """A lord in the 12th from his own house. Only the houses where Raman says it: the 5th
+    (HTJAH-I:5616) and the 9th (HTJAH-I:9149-9150, 9173). Of the 7th lord he only says to mark
+    the place (NH:2076-2077), so it is left out."""
+    cite = {5: "HTJAH-I:5616-5617", 9: "HTJAH-I:9173-9174"}.get(house)
+    if cite is None or lord not in chart.planets \
+            or chart.planets[lord].rasi_house != house - 1:
+        return []
+    return [DisplayReason("lord_house", f"{lord} (lord of the {ordinal(house)}) is in the 12th "
+                          "from his own house, its house of loss", -1, cite, APPLIED)]
+
+
+def _upachaya(chart: RamanChart, house: int, bodies: dict[str, str]) -> list[DisplayReason]:
+    """A lord or karaka in the 11th, which Raman counts for him as an upachaya (HTJAH-I:18515-18517;
+    NH:9340-9342). The 3rd and 6th are upachayas too, but there he usually counts the
+    place against the planet, so they are left out; so are the lords of 6, 8, 12
+    and of the 11th, and the 7th lord, whose printed result there is more than one marriage
+    (HTJAH-I:8023)."""
+    if house in _DUSTHANA or house in (7, 11):
+        return []
+    return [DisplayReason("karaka" if role == "karaka" else "lord_house",
+                          f"{n} ({role}) is in the 11th, an upachaya (house of growth)", 1,
+                          "HTJAH-I:18515-18517" if role == "karaka" else "NH:9340-9342", APPLIED)
+            for n, role in bodies.items()
+            if n in chart.planets and chart.planets[n].rasi_house == 11]
+
+
 def display_reasons(chart: RamanChart, house: int, matter: str) -> tuple[DisplayReason, ...]:
     """Every extra reason for one matter of ``house`` (``matter`` is a key of ``MATTERS``)."""
     m = matter_for(house, matter)
@@ -477,4 +514,4 @@ def display_reasons(chart: RamanChart, house: int, matter: str) -> tuple[Display
     hemmed.setdefault("Moon", "the Moon sign")
     return tuple(_named_yogas(chart, m.key) + _hemming(chart, house, hemmed)
                  + _natural(chart, house, lord) + _navamsa(chart, house, bodies)
-                 + _general(chart, m.key))
+                 + _own_loss(chart, house, lord) + _upachaya(chart, house, bodies) + _general(chart, m.key))

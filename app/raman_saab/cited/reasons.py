@@ -73,14 +73,13 @@ YOGA_SHOWN: Final[dict[str, tuple[str, tuple[_Row, ...]]]] = {
         (("self",), 1, "strong mind and body, renown, learning", "3HCC:2178-2181"),
         (("wealth", "vehicles", "marriage", "children"), 1,
          "great riches, conveyances, happiness from wife and children", "3HCC:2187-2192"),
-        (("education",), 1, "learning", "3HCC:2178-2181"),
-        (("profession",), 1, "counted among the raja yogas", "3HCC:2192-2197"))),
+        (("education",), 1, "learning", "3HCC:2178-2181"))),
     "Y.HAMSA": ("Hamsa", (
-        (("self",), 1, "righteous, pure in mind, liked by others", "3HCC:2039-2042"),
-        (("profession",), 1, "counted among the raja yogas", "3HCC:2192-2199"))),
+        (("self",), 1, "righteous, pure in mind, liked by others", "3HCC:2039-2042"),)),
     "Y.SASA": ("Sasa", (
         (("profession",), 1, "head of a village or town, or a king", "3HCC:2225-2229"),
-        (("self",), -1, "questionable character, covetous", "3HCC:2225-2229"))),
+        (("self",), -1, "questionable character, covetous; much less so when the Moon is free of "
+         "affliction", "3HCC:2225-2261"))),
     "Y.RUCHAKA": ("Ruchaka", (
         (("self", "profession", "wealth", "longevity"), 1,
          "strong, famous, wealthy, long-lived, a king's equal or an army's leader",
@@ -89,13 +88,13 @@ YOGA_SHOWN: Final[dict[str, tuple[str, tuple[_Row, ...]]]] = {
         (("self", "longevity"), 1, "strong body, helps relatives, lives to a good old age",
          "3HCC:2355-2358"),)),
     "Y.BUDHA_ADITYA": ("Budha-Aditya", (
-        (("self", "education"), 1, "high intelligence, skill, reputation, comforts",
+        (("self",), 1, "high intelligence, skill, reputation, comforts",
          "3HCC:2382-2384"),)),
     "Y.PARVATA": ("Parvata", (
         (("self", "wealth", "profession"), 1,
          "wealth, prosperity, liberality, head of a town or village", "3HCC:1857-1859"),)),
     "Y.SUNAPHA": ("Sunapha", (
-        (("wealth",), 1, "self-earned property; much influence on finances", "3HCC:1155-1190"),
+        (("wealth",), 1, "self-earned property", "3HCC:1155-1156"),
         (("self", "profession"), 1, "a ruler or his equal, intelligent, of good reputation",
          "3HCC:1155-1156"))),
     "Y.ANAPHA": ("Anapha", (
@@ -113,24 +112,28 @@ YOGA_SHOWN: Final[dict[str, tuple[str, tuple[_Row, ...]]]] = {
         (("self", "wealth"), 1, "eloquent, liked by all, wealthy and famous",
          "3HCC:2016-2019"),)),
     "Y.LAKSHMI": ("Lakshmi", (
-        (("wealth", "gains", "self"), 1, "wealth, integrity, reputation", "3HCC:2507-2510"),
+        (("wealth", "self"), 1, "wealth, integrity, reputation", "3HCC:2507-2510"),
         (("education",), 1, "learning", "3HCC:2507-2510"))),
     "Y.BANDHANA": ("Bandhana", (
-        (("losses",), -1, "imprisonment", "3HCC:9301-9313"),
+        (("losses",), -1, "imprisonment; less when Saturn owns the Lagna or benefics aspect",
+         "3HCC:9301-9313"),
         (("disease_enemies",), -1, "confinement", "HTJAH-I:6096-6097"))),
     "Y.SAKATA": ("Sakata", (
-        (("self", "wealth", "fortune"), -1, "loses fortune and may regain it; privation",
-         "3HCC:1737-1740"),)),
+        (("self", "wealth", "fortune"), -1, "loses fortune and may regain it; in his own experience the poverty is "
+         "often nominal", "3HCC:1737-1768"),)),
+    # Profession: he prints raja yogas as "combinations for political power" under the 10th
+    # house (HTJAH-I:15631) and grades the position they confer (3HCC:8437-8440).
     "Y.RAJA.KT": ("Raja", (
-        (("profession", "fortune"), 1, "a kendra lord with a trikona lord", "HTJAH-I:622-628"),
+        (("profession",), 1, "a kendra lord with a trikona lord (HTJAH-I:622-628); confers "
+         "position and power, in degrees", "3HCC:8437-8440"),
         (("wealth",), 1, "its yoga karaka confers fame, honour and financial prosperity",
          "HTJAH-I:608-610"))),
     "Y.RAJA.910X": ("Raja", (
-        (("profession", "fortune"), 1, "the 9th and 10th lords in each other's houses",
-         "HTJAH-I:630-632"),)),
+        (("profession",), 1, "the 9th and 10th lords in each other's houses (HTJAH-I:630-632); "
+         "confers position and power, in degrees", "3HCC:8437-8440"),)),
     "Y.RAJA.910A": ("Raja", (
-        (("profession", "fortune"), 1, "the 9th and 10th lords aspect each other",
-         "HTJAH-I:634"),)),
+        (("profession",), 1, "the 9th and 10th lords aspect each other (HTJAH-I:634); confers "
+         "position and power, in degrees", "3HCC:8437-8440"),)),
 }
 #: Golden signification keys in ``YOGA_ROUTES`` -> the matters read here (dhana yogas only).
 _WEALTH: Final = frozenset({"wealth", "gains"})
@@ -166,6 +169,8 @@ def _adhi(chart: RamanChart, matter: str) -> list[DisplayReason]:
          "trustworthy, happy, in affluence, healthy and long-lived", "3HCC:1494-1498"),
         (("disease_enemies",), 1, "defeats enemies, healthy", "3HCC:1494-1498"))
     detail = f" ({', '.join(got)} in the 6th, 7th or 8th from the Moon)"
+    if len(got) < 3:                       # one or two: he prints only leader and minister
+        rows = rows[:1]
     return [_yoga("Adhi", r, detail, CONVENTION if len(got) == 1 else PRINTED)
             for r in rows if matter in r[0]]
 
@@ -189,12 +194,13 @@ def _moon_yogas(chart: RamanChart, matter: str, fired: frozenset[str]) -> list[D
     pair = ("Moon", "Mars")
     if "Y.CHANDRAMANGALA" in fired and not any(
             dignity(n, chart) == "debil" and not gr.raman_neecha_bhanga(n, chart) for n in pair):
-        if matter in _WEALTH:
+        if matter == "wealth":
             out.append(_yoga("Chandra-Mangala", ((), 1, "generally bright results in finances",
                                                  "HTJAH-I:2893-2896")))
-        if matter == "profession" and 10 in (h["Moon"], h["Mars"]):
-            out.append(_yoga("Chandra-Mangala", ((), 1, "productive of good in the 10th",
-                                                 "3HCC:1449-1450")))
+        at = {"wealth": 2, "fortune": 9, "profession": 10, "gains": 11}.get(matter)
+        if at in (h["Moon"], h["Mars"]):
+            out.append(_yoga("Chandra-Mangala", ((), 1, f"can be productive of good in the "
+                                                 f"{ordinal(at)}", "3HCC:1449-1450")))
     return out
 
 
@@ -227,18 +233,21 @@ def _saraswathi(chart: RamanChart, matter: str) -> list[DisplayReason]:
 
 
 def _parivraja(chart: RamanChart, matter: str) -> list[DisplayReason]:
-    """The ascetic combinations Raman prints under the 10th house (HTJAH-II:11030-11040)."""
+    """The ascetic combinations Raman prints under the 10th house, where he says why they belong
+    there (HTJAH-II:11001-11006, 11030-11040). A combust member breaks the group ones."""
     if matter not in ("profession", "losses"):
         return []
     h = _houses(chart)
     why = []
-    if sum(h.get(n) == 10 for n in _SEVEN) == 4:
-        why.append(("four planets in the 10th", "HTJAH-II:11032"))
+    burnt = {n for n in _SEVEN if n in h and chart.planets[n].combust_fraction}
+    if sum(h.get(n) == 10 for n in _SEVEN) == 4 \
+            and not any(h.get(n) == 10 for n in burnt):            # HTJAH-II:11032-11035
+        why.append(("four planets in the 10th", "HTJAH-II:11032-11035"))
     for hs in _GOOD_HOUSES:
         group = [n for n in _SEVEN if h.get(n) == hs]
-        if len(group) >= 5 and gr.lord_of(chart, 10) in group:
+        if len(group) >= 5 and gr.lord_of(chart, 10) in group and not burnt & set(group):
             why.append((f"five planets with the 10th lord in the {ordinal(hs)}",
-                        "HTJAH-II:11030-11031"))
+                        "HTJAH-II:11030-11035"))
     moon = chart.planets.get("Moon")
     if moon and "Saturn" in gr.aspecting_planet(chart, "Moon") \
             and SIGN_LORDS.get(moon.navamsa_sign) in ("Saturn", "Mars"):
@@ -254,7 +263,7 @@ def _bandhana(chart: RamanChart, matter: str) -> list[DisplayReason]:
     if matter != "losses":
         return []
     h, out = _houses(chart), []
-    row = lambda cite: ((), -1, "captivity", cite)
+    row = lambda cite: ((), -1, "captivity, usually", cite)
     if all(any(h.get(m) == x for m in NATURAL_MALEFICS) for x in (2, 5, 9, 12)):
         out.append(_yoga("Bandhana", row("HTJAH-II:16429-16430"),
                          " (malefics in the 2nd, 5th, 9th and 12th)"))
@@ -298,8 +307,8 @@ def _named_yogas(chart: RamanChart, matter: str) -> list[DisplayReason]:
                                  f"{y.source.work}:{y.source.line}", PRINTED, "Vipareeta Raja"))
     if matter == "profession":
         for n in _strong_neecha_bhanga(chart):
-            out.append(_yoga("Neechabhanga Raja", ((), 1, "a raja yoga formed",
-                                                   "HTJAH-I:16174-16181"),
+            out.append(_yoga("Neechabhanga Raja", ((), 1, "men from humble ranks who rise",
+                                                   "HTJAH-I:16152-16181"),
                              f" ({n} debilitated, the debility cancelled)"))
     return (out + _adhi(chart, matter) + _moon_yogas(chart, matter, fired)
             + _solar_yogas(chart, matter) + _saraswathi(chart, matter)
@@ -324,13 +333,16 @@ def _hemming(chart: RamanChart, house: int, bodies: dict[str, str]) -> list[Disp
             places[f"{planet} ({role})"] = chart.planets[planet].rasi_house
     out = []
     for who, at in places.items():
+        planet = "(" in who
         for group, sign, word, cite in (
-                (NATURAL_MALEFICS, -1, "malefics (papakartari)", "HTJAH-I:7534-7538"),
-                (NATURAL_BENEFICS, 1, "benefics (subhakartari)", "HTJAH-II:18736-18737")):
+                (NATURAL_MALEFICS, -1, "malefics (papakartari)",
+                 "HTJAH-I:4211-4212" if planet else "HTJAH-I:2720-2721"),
+                (NATURAL_BENEFICS, 1, "benefics (subhakartari)",
+                 "HTJAH-I:1839-1841" if planet else "HTJAH-I:15019-15020")):
             by = _flankers(chart, at, group)
             if by and not (who == "the Lagna" and house == 1):
                 out.append(DisplayReason("hemming", f"{who} is hemmed between the {word} {by}",
-                                         sign, cite))
+                                         sign, cite, PRINTED if cite.endswith("4212") else APPLIED))
     return out
 
 
@@ -347,16 +359,12 @@ def _natural(chart: RamanChart, house: int, lord: str) -> list[DisplayReason]:
     for n in on_house:
         if n == "Jupiter" and gr.influence(chart, n, lord, None, "aspects").weight < 1:
             out.append(DisplayReason("house_aspects", f"{n} aspects the {ordinal(house)} house: "
-                                     "good by nature, as a natural benefic, whatever his lordship",
-                                     1, "HTJAH-I:4418-4419"))
+                                     "good as a natural benefic, to be set against his lordship",
+                                     1, "HTJAH-I:4418-4419", APPLIED))
     if not on_house:
         out.append(DisplayReason("house_aspects", f"no planet, good or bad, aspects the "
                                  f"{ordinal(house)} house, which Raman counts fairly strong", 1,
                                  "HTJAH-I:2809-2810", APPLIED))
-    elif not [n for n, p in chart.planets.items() if n in NATURAL_MALEFICS
-              and (n in on_house or p.rasi_house == house)]:
-        out.append(DisplayReason("house_aspects", f"the {ordinal(house)} house is free of malefics"
-                                 ", by occupation or aspect", 1, "HTJAH-I:5750-5751", APPLIED))
     at = chart.planets.get(lord)
     if at is None:
         return out
@@ -364,8 +372,8 @@ def _natural(chart: RamanChart, house: int, lord: str) -> list[DisplayReason]:
     for how, names in (("joins", joins), ("aspects", gr.aspecting_planet(chart, lord))):
         for n in names:
             if n == "Jupiter" and gr.influence(chart, n, None, lord, how).weight < 1:
-                out.append(DisplayReason("lord_association", f"{n} {how} the lord {lord}: good by "
-                                         "nature, as a natural benefic, whatever his lordship",
+                out.append(DisplayReason("lord_association", f"{n} {how} the lord {lord}: good "
+                                         "as a natural benefic, to be set against his lordship",
                                          1, "HTJAH-I:5780-5793"))
     return out
 
@@ -437,7 +445,7 @@ def _general(chart: RamanChart, matter: str) -> list[DisplayReason]:
     if matter == "self":
         if moon is not None and moon.sign in movable:
             out.append(DisplayReason("other", "the Moon in a movable sign makes the mind wavering "
-                                     "and somewhat unsteady", -1, "HTJAH-I:3942"))
+                                     "and somewhat unsteady", -1, "HTJAH-I:3942", APPLIED))
         lord = gr.lord_of(chart, 1)
         if chart.asc_sign in movable or (lord in chart.planets
                                          and chart.planets[lord].sign in movable):
@@ -450,7 +458,7 @@ def _general(chart: RamanChart, matter: str) -> list[DisplayReason]:
     signs = {n: chart.planets[n].sign for n in _SEVEN if n in chart.planets}
     spaced = [n for n, s in signs.items() if any(gr.count(s, t) in (2, 12)
                                                  for m, t in signs.items() if m != n)]
-    if matter in ("self", "wealth") and len(spaced) >= 6:
+    if matter == "self" and len(spaced) >= 6:
         out.append(DisplayReason("other", "almost all the planets are in the 2nd and 12th from "
                                  "each other (dwirdwadasa), which retards success in life", -1,
                                  "HTJAH-I:2802-2804", CONVENTION))

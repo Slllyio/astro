@@ -306,6 +306,9 @@ _SEVEN_VISIBLE: Final[tuple[str, ...]] = (
     "Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
 _NABHASA_BENEFICS: Final[frozenset[str]] = frozenset({"Jupiter", "Venus", "Mercury", "Moon"})
 _NABHASA_MALEFICS: Final[frozenset[str]] = frozenset({"Sun", "Mars", "Saturn"})
+# The Dala pair leaves the Moon out entirely (3HCC:4646-4648): three benefics, three malefics.
+_DALA_BENEFICS: Final[tuple[str, ...]] = ("Mercury", "Jupiter", "Venus")
+_DALA_MALEFICS: Final[tuple[str, ...]] = ("Sun", "Mars", "Saturn")
 
 
 def _seven_present(chart: RamanChart) -> list[str]:
@@ -355,17 +358,29 @@ class _SankhyaSignCount(C.Condition):
 
 
 class _DalaKendra(C.Condition):
-    """The kendra-occupants are exclusively benefic (Mala) or exclusively malefic (Sarpa), with at
-    least two of them there (3HC:3194 Mala 'benefics in kendras'; 3HC:7177 Sarpa 'malefics in
-    kendras')."""
+    """Srik (Mala) / Sarpa, the two Dala yogas (3HCC:4635): "If all the benefics occupy kendras,
+    Srik Yoga is caused. If all the malefics occupy kendras Sarpa Yoga is produced." Raman's
+    Remarks fix both the group and the exclusivity (3HCC:4644-4648): "The Kendras must be
+    exclusively occupied by benefics or malefics. ... the Moon is completely left out of
+    account so that there remain only three benefics and three malefics."
+
+    So Srik needs Mercury, Jupiter AND Venus all in kendras with no Sun/Mars/Saturn there;
+    Sarpa the reverse. The Moon (and the nodes, which are not Nabhasa planets) neither count
+    nor spoil. CORRECTED 2026-12-10: the earlier form counted the Moon as a benefic and fired
+    on any two benefic kendra-occupants, so a lone Venus in the Lagna with the Moon in the
+    4th read as Srik, which Raman's own Remark rules out."""
 
     def __init__(self, group: str) -> None:
         self.group = group
 
     def evaluate(self, ctx: C.EvalContext) -> bool:
-        occ = [p for p in _seven_present(ctx.chart) if ctx.chart.planets[p].rasi_house in _KENDRAS]
-        grp = _NABHASA_BENEFICS if self.group == "benefic" else _NABHASA_MALEFICS
-        return len(occ) >= 2 and all(p in grp for p in occ)
+        chart = ctx.chart
+        mine = _DALA_BENEFICS if self.group == "benefic" else _DALA_MALEFICS
+        other = _DALA_MALEFICS if self.group == "benefic" else _DALA_BENEFICS
+        if not all(p in chart.planets and chart.planets[p].rasi_house in _KENDRAS for p in mine):
+            return False
+        return not any(p in chart.planets and chart.planets[p].rasi_house in _KENDRAS
+                       for p in other)
 
 
 class _AllSevenInHouses(C.Condition):
@@ -2748,6 +2763,170 @@ def _upagraha_house(chart, name: str) -> int | None:
     return ((ug[name].sign - chart.asc_sign) % 12) + 1
 
 
+# ── the general-section 3HC yogas, tranche 14 (2026-12-10) ──────────────────────────────
+# Six combinations from 3HC's first 140 that a worked reading found forming on a real chart
+# and missing from the registry. Each condition below quotes its definition line.
+_RAMAN_WATERY_SIGNS: Final[frozenset[int]] = frozenset({4, 11, 10, 12, 8, 7})
+"""Raman's OWN watery-sign list for the Dehasthoulya group, verbatim (3HCC:4912-4914):
+"Watery signs are Cancer, Aquarius, Capricorn, Pisces, Scorpio and Libra". It is NOT the
+modern elemental water triplicity (Cancer/Scorpio/Pisces); encoding that would silently
+substitute another authority's list for his."""
+_RAMAN_WATERY_PLANETS: Final[tuple[str, ...]] = ("Moon", "Venus")  # 3HCC:4914-4915
+
+
+def _same_sign(chart: RamanChart, a: str, b: str) -> bool:
+    pa, pb = chart.planets.get(a), chart.planets.get(b)
+    return pa is not None and pb is not None and pa.sign == pb.sign
+
+
+def _kendra_trikona_or_dignified(chart: RamanChart, planet: str) -> bool:
+    """Parijatha's terminal test: "join a quadrant, a trine or his own or exaltation places".
+    Moolatrikona is a sector of an own sign for every planet but the Moon (whose
+    moolatrikona, Taurus, is her exaltation sign), so it is read as own."""
+    pos = chart.planets.get(planet)
+    if pos is None:
+        return False
+    if pos.rasi_house in _KENDRAS or pos.rasi_house in _TRIKONAS:
+        return True
+    return dignity(planet, chart) in ("own", "exalt", "moolatrikona")
+
+
+class _Parijatha(C.Condition):
+    """Parijatha Yoga 47 (3HCC:2869-2874): "The lord of the sign in which the lord of the house
+    occupied by the Ascendant lord, or the lord of Navamsa occupied by the lord of the Rasi in
+    which the Ascendant lord is posited, shall join a quadrant, a trine or his own or
+    exaltation places."
+
+    Two arms, both over the lagna lord's dispositor D1 (the lord of the sign the lagna lord
+    occupies): (a) D1's own dispositor; (b) the lord of D1's NAVAMSA. Either one in a
+    kendra/trikona from the Lagna, or in own/exaltation sign. Raman's worked Chart 34
+    (3HCC:2898-2902) is the specification: Venus (lagna lord) in Pisces -> Jupiter in Aries
+    -> Mars, "in his own house, causing Parijatha Yoga".
+
+    MEASURED 2026-12-10: fires on 294 of 346 castable goldens (85%). Common by construction:
+    two candidate planets, each needing only one of six kendra/trikona houses or an own/exalted
+    sign. The definition is unambiguous, so it is encoded as printed; it is kind='other', so
+    it is disclosed and never modulates a house verdict. A reader should weigh it as Raman
+    does not: by itself it distinguishes almost no one."""
+
+    def evaluate(self, ctx: C.EvalContext) -> bool:
+        chart = ctx.chart
+        l1 = chart.planets.get(_house_lord(1, chart))
+        if l1 is None:
+            return False
+        d1 = chart.planets.get(SIGN_LORDS[l1.sign])
+        if d1 is None:
+            return False
+        candidates = {SIGN_LORDS[d1.sign], SIGN_LORDS[d1.navamsa_sign]}
+        return any(_kendra_trikona_or_dignified(chart, c) for c in candidates)
+
+
+class _SareeraSoukhya(C.Condition):
+    """Sareera Soukhya 108 (3HCC:4800-4801): "The lord of Lagna, Jupiter or Venus should occupy
+    a quadrant." ANY one suffices; Raman's Remark (3HCC:4804-4809) says all three in kendras
+    makes it "highly powerful" and calls the yoga "fairly common but hardly noticed".
+    MEASURED 2026-12-10: 226 of 346 castable goldens (65%), as his Remark expects."""
+
+    def evaluate(self, ctx: C.EvalContext) -> bool:
+        chart = ctx.chart
+        return any((p := chart.planets.get(n)) is not None and p.rasi_house in _KENDRAS
+                   for n in {_house_lord(1, chart), "Jupiter", "Venus"})
+
+
+class _Dehakashta(C.Condition):
+    """Dehakashta 110 (3HCC:4828-4829): "The lord of Lagna must join a malefic or occupy the
+    8th house", with Raman's Remark as the cancellation (3HCC:4834-4836): "The Yoga is said to
+    become defunct if a benefic aspects the ascendant lord." Join = same sign.
+
+    REVIEW CAVEAT (engine-blind review, 2026-12-10): the cancelling benefics are the tranche's
+    natural set `_T5_BENEFICS`, with the Moon and Mercury unconditional. Raman's benefic Moon
+    is the waxing one and his benefic Mercury the unafflicted one, so a waning Moon or an
+    afflicted Mercury aspecting the lord cancels here where he might not. This can only
+    UNDER-fire; it is kept for consistency with every other tranche condition that uses the
+    same set, and would change with them together."""
+
+    def evaluate(self, ctx: C.EvalContext) -> bool:
+        chart = ctx.chart
+        lord = _house_lord(1, chart)
+        l1 = chart.planets.get(lord)
+        if l1 is None:
+            return False
+        formed = l1.rasi_house == 8 or any(
+            m != lord and _same_sign(chart, lord, m) for m in _T5_MALEFICS)
+        if not formed:
+            return False
+        return not any(b != lord and b in chart.planets
+                       and drishti.aspects_planet(b, lord, chart) for b in _T5_BENEFICS)
+
+
+class _Dehasthoulya(C.Condition):
+    """Dehasthoulya 114-116 (3HCC:4896-4903), three numbered arms, any one forms the yoga:
+    (114) the lagna lord AND the lord of the navamsa it occupies both in watery signs;
+    (115) Jupiter in the Lagna, or aspecting the Lagna from a watery sign;
+    (116) the Lagna in a watery sign "in conjunction with benefics" (read as at least one
+    natural benefic in it), or the lagna lord a watery planet (the Moon or Venus).
+    Watery signs and planets are Raman's own lists (3HCC:4912-4915).
+
+    REVIEW CAVEAT (2026-12-10): 116's second limb is read literally, so EVERY Taurus, Cancer
+    and Libra lagna forms the yoga. The sentence could also be read with "watery sign"
+    governing both limbs, which would drop Taurus (not on Raman's list). The literal reading
+    fits his Remark ("Lagna or lagnadhipathi"); the alternative is recorded, not chosen. The
+    first limb's benefics carry the same natural-set caveat as Dehakashta."""
+
+    def evaluate(self, ctx: C.EvalContext) -> bool:
+        chart = ctx.chart
+        lord = _house_lord(1, chart)
+        l1 = chart.planets.get(lord)
+        if l1 is not None:
+            nav_lord = chart.planets.get(SIGN_LORDS[l1.navamsa_sign])
+            if (nav_lord is not None and l1.sign in _RAMAN_WATERY_SIGNS
+                    and nav_lord.sign in _RAMAN_WATERY_SIGNS):
+                return True                                                  # 114
+        jup = chart.planets.get("Jupiter")
+        if jup is not None and (jup.rasi_house == 1 or (
+                jup.sign in _RAMAN_WATERY_SIGNS and drishti.aspects_house("Jupiter", 1, chart))):
+            return True                                                      # 115
+        if chart.asc_sign in _RAMAN_WATERY_SIGNS and any(
+                (p := chart.planets.get(b)) is not None and p.rasi_house == 1
+                for b in _T5_BENEFICS):
+            return True                                                      # 116, first limb
+        return lord in _RAMAN_WATERY_PLANETS                                 # 116, second limb
+
+
+class _Matrumooladdhana(C.Condition):
+    """Matrumooladdhana 138 (3HCC:5379-5381): "If the lord of the 2nd joins the 4th lord or is
+    aspected by him". No lagna gives one planet both lordships, so the two are always distinct."""
+
+    def evaluate(self, ctx: C.EvalContext) -> bool:
+        chart = ctx.chart
+        l2, l4 = _house_lord(2, chart), _house_lord(4, chart)
+        if l2 not in chart.planets or l4 not in chart.planets:
+            return False
+        return _same_sign(chart, l2, l4) or drishti.aspects_planet(l4, l2, chart)
+
+
+class _VanchanaChoraBheethi(C.Condition):
+    """Vanchana Chora Bheethi 11 (3HCC:1679-1682), as Raman's Remarks split it (3HCC:1692-1697):
+    (a) "The ascendant must have an evil planet with Gulika disposed in the 5th or 9th";
+    (c) "Lord of Lagna should join Rahu or Saturn or Kethu".
+
+    ARM (b) IS DEFERRED: "Gulika should be associated with the lords of 1, 4, 7, 10, 5 and 9".
+    Read as ALL six lords it almost never forms; read as ANY one it forms on a large share of
+    charts. Raman does not say which, and the two readings differ by orders of magnitude (the
+    BHARATHI precedent above), so choosing one would be choosing doctrine for him. Omitting
+    the arm only under-fires. Gulika comes from chart.upagrahas (the 2026-08-11 scope ruling);
+    stated-position charts carry none, so arm (a) stays silent there."""
+
+    def evaluate(self, ctx: C.EvalContext) -> bool:
+        chart = ctx.chart
+        lord = _house_lord(1, chart)
+        if any(m != lord and _same_sign(chart, lord, m) for m in ("Rahu", "Saturn", "Ketu")):
+            return True                                                      # (c)
+        malefic_in_lagna = any((p := chart.planets.get(m)) is not None and p.rasi_house == 1
+                               for m in _T5_MALEFICS)
+        return malefic_in_lagna and _upagraha_house(chart, "Gulika") in (5, 9)   # (a)
+
+
 class _Sarpaganda(C.Condition):
     """Sarpaganda 174 (3HCC:5975): Rahu in the 2nd house with Mandi."""
 
@@ -3219,11 +3398,11 @@ YOGAS: tuple[YogaRecord, ...] = (
     YogaRecord(
         id="Y.MALA", name="Mala (Srik) Yoga", kind="other", condition=_DalaKendra("benefic"),
         effect=("Ever happy, blessed with conveyances, comforts and the company of agreeable people."),
-        source=Citation("3HC", 3194)),
+        source=Citation("3HCC", 4635)),
     YogaRecord(
         id="Y.SARPA", name="Sarpa Yoga", kind="other", condition=_DalaKendra("malefic"),
         effect=("Crooked and miserable; lives in distress, dependent and poor."),
-        source=Citation("3HC", 7177)),
+        source=Citation("3HCC", 4635)),
     # — Nabhasa: Sankhya (7) — by the count of distinct signs the seven planets occupy —
     YogaRecord(id="Y.VEENA", name="Veena (Vallaki) Yoga", kind="other", condition=_SankhyaSignCount(7),
                effect="Fond of music, dance and the arts; wealthy, happy, a leader.",
@@ -4330,6 +4509,38 @@ YOGAS: tuple[YogaRecord, ...] = (
                 "remark: whether the same combinations mark all who die together, "
                 "nobody has tested; a field for research."),
         source=Citation("3HCC", 9463)),
+    # — tranche 14 (2026-12-10): six general-section combinations (11, 47, 108, 110, 114-116,
+    #   138), all kind='other' so they are disclosed and never modulate a house verdict. —
+    YogaRecord(
+        id="Y.VANCHANA_CHORA_BHEETHI", name="Vanchana Chora Bheethi Yoga", kind="other",
+        condition=_VanchanaChoraBheethi(),
+        effect=("Suspicious of those around; fears being cheated, swindled or robbed, and "
+                "liable to material losses through them."),
+        source=Citation("3HCC", 1679)),
+    YogaRecord(
+        id="Y.PARIJATHA", name="Parijatha Yoga", kind="other", condition=_Parijatha(),
+        effect=("Happy in the middle and later parts of life, honoured by rulers, generous, "
+                "famous and conforming to tradition."),
+        source=Citation("3HCC", 2869)),
+    YogaRecord(
+        id="Y.SAREERA_SOUKHYA", name="Sareera Soukhya Yoga", kind="other",
+        condition=_SareeraSoukhya(),
+        effect="Long life, wealth and political favours.",
+        source=Citation("3HCC", 4800)),
+    YogaRecord(
+        id="Y.DEHAKASHTA", name="Dehakashta Yoga", kind="other", condition=_Dehakashta(),
+        effect="Devoid of bodily comforts; difficulty for the body.",
+        source=Citation("3HCC", 4828)),
+    YogaRecord(
+        id="Y.DEHASTHOULYA", name="Dehasthoulya Yoga", kind="other", condition=_Dehasthoulya(),
+        effect=("Stoutness of body (Raman: corpulence, not a well-built or strong frame)."),
+        source=Citation("3HCC", 4896)),
+    YogaRecord(
+        id="Y.MATRUMOOLADDHANA", name="Matrumooladdhana Yoga", kind="other",
+        condition=_Matrumooladdhana(),
+        effect=("Earns money with the help of the mother; the 4th lord's nature colours the "
+                "source."),
+        source=Citation("3HCC", 5379)),
 )
 
 # ── first-tranche skips (2026-08-08), each with the reason, so the next encoder does not
@@ -4570,6 +4781,10 @@ YOGA_FAMILIES: Final[dict[str, str]] = {
     "Y.RAJA_YOGA_BHANGA": "named (3HC)", "Y.GOHANTA": "named (3HC)",
     "Y.THRIKALAGNANA": "named (3HC)", "Y.BANDHUBHISTHYAKTHA": "named (3HC)",
     "Y.SAHODAREESANGAMA": "named (3HC)",
+    # tranche 14 (2026-12-10)
+    "Y.VANCHANA_CHORA_BHEETHI": "named (3HC)", "Y.PARIJATHA": "named (3HC)",
+    "Y.SAREERA_SOUKHYA": "named (3HC)", "Y.DEHAKASHTA": "named (3HC)",
+    "Y.DEHASTHOULYA": "named (3HC)", "Y.MATRUMOOLADDHANA": "named (3HC)",
     # dhana: 3 records
     "Y.LAKSHMI": "dhana", "Y.VISHNU": "dhana", "Y.BHAGYA": "dhana",
     # raja: 20 records

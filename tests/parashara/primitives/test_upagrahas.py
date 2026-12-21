@@ -15,6 +15,7 @@ from app.parashara.primitives.upagrahas import (
     upagrahas,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestChain:
@@ -58,5 +59,6 @@ class TestSignsAndCitation:
         for s in upagraha_signs(200.0).values():
             assert 1 <= s <= 12
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-3"

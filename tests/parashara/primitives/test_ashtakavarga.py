@@ -9,6 +9,7 @@ from __future__ import annotations
 from app.parashara.chart.cast import cast
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import ashtakavarga as AV
+from corpus_presence import needs_corpus
 
 
 def _canonical_signs():
@@ -79,6 +80,7 @@ class TestTrikonaShodhana:
         r = AV.trikona_shodhana(bav)
         assert (r[1], r[5], r[9]) == (5, 3, 0)
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(AV.TRIKONA_SOURCE)
 
@@ -89,10 +91,12 @@ class TestSavBands:
         assert AV.sav_band(30) == "medium" and AV.sav_band(25) == "medium"   # 25..30
         assert AV.sav_band(24) == "adverse"          # <25
 
+    @needs_corpus
     def test_band_source_resolves(self):
         assert verify(AV.SAV_BAND_SOURCE)
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(AV.SOURCE)

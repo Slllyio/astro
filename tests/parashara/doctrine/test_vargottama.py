@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine import vargottama as V
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestIsVargottama:
@@ -36,5 +37,6 @@ class TestBodies:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(V.SOURCE)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine import nabhasa as N
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _seven(*signs: int) -> dict:
@@ -44,9 +45,11 @@ class TestSankhya:
 
 
 class TestCatalogueAndCitations:
+    @needs_corpus
     def test_citations_resolve(self):
         assert verify(N.ASRAYA_SOURCE) and verify(N.SANKHYA_SOURCE)
 
+    @needs_corpus
     def test_catalogue_covers_the_chapter(self):
         cat = N.catalogue()
         assert len(cat) >= 30                                 # ch.35 is a long, well-numbered chapter

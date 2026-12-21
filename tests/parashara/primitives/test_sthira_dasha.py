@@ -11,6 +11,7 @@ import pytest
 from app.parashara.doctrine.sources import passage, verify
 from app.parashara.primitives import rasi_dasha as rd
 from app.parashara.primitives import sthira_dasha as st
+from corpus_presence import needs_corpus
 
 
 class TestModality:
@@ -71,6 +72,7 @@ class TestSeedDelegation:
         note = st.brahma_graha_note()
         assert "6th/8th/12th" in note and "Shadbala" in note
 
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(st.SOURCE) and verify(st.SEED_SOURCE)
         # context=1 to catch words that wrap across the OCR line break ("...describe the / Sthira Dasa").

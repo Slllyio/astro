@@ -12,6 +12,7 @@ from app.parashara.chart.cast import cast
 from app.parashara.chart.ephemeris import special_lagnas as ephem_special_lagnas
 from app.parashara.doctrine.special_lagnas import PERIODS, SOURCE, special_lagna_longitudes
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestWorkedExample:
@@ -52,5 +53,6 @@ class TestEphemerisPath:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-5"

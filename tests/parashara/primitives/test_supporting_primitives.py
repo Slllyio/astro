@@ -8,6 +8,7 @@ from app.parashara.doctrine.sources import passage, verify
 from app.parashara.primitives import functional_nature as fn
 from app.parashara.primitives import graha_drishti as gd
 from app.parashara.primitives.baladi_avastha import RESULT_GRADE, baladi_avastha
+from corpus_presence import needs_corpus
 
 
 class TestFunctionalNature:
@@ -48,6 +49,7 @@ class TestFunctionalNature:
         with pytest.raises(ValueError, match="paksha"):
             fn.natural_benefic("Moon")
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(fn.SOURCE) and verify(fn.MOON_BENEFIC_COMPANY_SOURCE)
         assert "BENEFIC" in passage("BPHS-3:187")["text"].upper()
@@ -126,6 +128,7 @@ class TestGrahaDrishti:
         got = gd.planets_aspecting_sign(10, signs)
         assert set(got) == {"Saturn", "Venus"}
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(gd.SOURCE)
         assert "ASPECT" in passage("BPHS-26:47")["text"].upper()

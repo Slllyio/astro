@@ -11,14 +11,17 @@ import pytest
 
 from app.parashara.doctrine import bhava_effects as BE
 from app.parashara.doctrine.sources import Citation, verify
+from corpus_presence import needs_corpus
 
 
 class TestCoverage:
+    @needs_corpus
     def test_all_twelve_houses_indexed(self):
         cov = BE.coverage()
         assert set(cov) == set(range(1, 13))
         assert all(n >= 1 for n in cov.values())          # every house yields at least one sloka
 
+    @needs_corpus
     def test_total_sloka_floor(self):
         """A floor, not an exact count — a cleaner OCR source should only raise it."""
         assert sum(BE.coverage().values()) >= 100
@@ -30,6 +33,7 @@ class TestCoverage:
 
 
 class TestMapping:
+    @needs_corpus
     def test_house_maps_to_chapter(self):
         """House H is chapter H+11: the citations for house 1 point at BPHS-12, house 12 at BPHS-23."""
         assert BE.effects_for_house(1)[0].source.work == "BPHS-12"
@@ -46,6 +50,7 @@ class TestMapping:
 
 
 class TestTopics:
+    @needs_corpus
     def test_clean_topic_headings_captured(self):
         """Wealth/poverty for the 2nd, children for the 5th — the caps headings survive where clean."""
         topics = {e.topic for effs in BE.all_bhava_effects().values() for e in effs if e.topic}

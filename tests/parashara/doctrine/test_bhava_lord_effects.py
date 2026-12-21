@@ -11,9 +11,11 @@ import pytest
 
 from app.parashara.doctrine import bhava_lord_effects as B
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestCoverage:
+    @needs_corpus
     def test_all_144_pairs_present(self):
         eff = B.all_effects()
         assert len(eff) == 144
@@ -23,6 +25,7 @@ class TestCoverage:
         for e in B.all_effects().values():
             assert verify(e.source), (e.lord_house, e.in_house, e.source)
 
+    @needs_corpus
     def test_ocr_repaired_pairs_present(self):
         """The six slokas whose number OCR destroyed must still be keyed (repair-table regression)."""
         for key in [(3, 3), (10, 2), (11, 3), (11, 11), (12, 3), (12, 4)]:
@@ -31,16 +34,19 @@ class TestCoverage:
 
 
 class TestKeying:
+    @needs_corpus
     def test_ascendant_lord_in_second(self):
         e = B.effect_of(1, 2)
         assert "ascendant" in e.text.lower() and "2nd" in e.text
         assert e.source.work == "BPHS-24"
 
+    @needs_corpus
     def test_third_lord_in_third_is_the_repaired_sloka(self):
         e = B.effect_of(3, 3)
         assert "3rd lord is in the 3rd" in e.text
         assert e.source.line == 338
 
+    @needs_corpus
     def test_every_pair_names_its_own_lord_or_house_mostly(self):
         """Sanity: for the cleanly-numbered slokas, the text should mention 'in the {in_house}'."""
         eff = B.all_effects()

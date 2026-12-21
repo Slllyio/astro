@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine import solar_yogas as S
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _names(y):
@@ -32,5 +33,6 @@ class TestDetect:
 
 
 class TestCitation:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(S.SOURCE) and verify(S.EFFECTS_SOURCE)

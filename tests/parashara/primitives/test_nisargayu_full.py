@@ -18,6 +18,7 @@ from app.parashara.primitives.longevity import (
     nisargayu_full,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestWorkedExample:
@@ -61,5 +62,6 @@ class TestFullSpan:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(ASCENDANT_SOURCE) and ASCENDANT_SOURCE.work == "BPHS-43"

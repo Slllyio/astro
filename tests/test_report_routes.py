@@ -134,6 +134,7 @@ class TestSource:
         assert body["work"] == "HTJAH-I" and body["start"] == 468 and body["end"] == 478
         assert "strength of the house" in body["text"].lower()
 
+    @needs_corpus
     @pytest.mark.asyncio
     async def test_corroboration_citation_resolves(self, client):
         """A `corroboration` classical citation (BPHS ch.7 — the varga domain sloka, admitted

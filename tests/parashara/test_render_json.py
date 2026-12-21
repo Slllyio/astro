@@ -11,6 +11,7 @@ import json
 from app.parashara.chart.cast import cast
 from app.parashara.reading import read
 from app.parashara.render_json import to_json, to_json_dict
+from corpus_presence import needs_corpus
 
 
 def _reading():
@@ -27,6 +28,7 @@ def test_json_dumps_is_safe():
     assert isinstance(parsed, dict) and len(parsed) >= 40
 
 
+@needs_corpus
 def test_non_json_leaves_are_normalized():
     d = to_json_dict(_reading())
     # int-keyed map -> str keys

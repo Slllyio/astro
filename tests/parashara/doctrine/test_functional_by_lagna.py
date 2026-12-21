@@ -8,6 +8,7 @@ from __future__ import annotations
 from app.parashara.doctrine.functional_by_lagna import (
     SOURCE, YOGAKARAKA_SOURCE, classify_all, functional_nature, is_maraka, yogakaraka)
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestYogakaraka:
@@ -54,5 +55,6 @@ class TestKendradhipatyaDosha:
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(SOURCE) and verify(YOGAKARAKA_SOURCE)

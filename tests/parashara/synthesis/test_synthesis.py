@@ -13,6 +13,7 @@ from app.parashara.doctrine.sources import verify
 from app.parashara.synthesis import synthesize
 from app.parashara.synthesis.topics import all_topics
 from app.parashara.reading import read
+from corpus_presence import needs_corpus
 
 _VALID = {"granted", "delayed", "difficult", "denied", "mixed", "ordinary", "indeterminate"}
 
@@ -63,6 +64,7 @@ class TestSynthesis:
         """No judgment escapes the classical axis."""
         assert all(j.verdict in _VALID for j in report.all_judgments)
 
+    @needs_corpus
     def test_every_citation_resolves(self, report):
         """Audit integrity: every evidence sloka points at a real, non-frontmatter corpus line."""
         for j in report.all_judgments:

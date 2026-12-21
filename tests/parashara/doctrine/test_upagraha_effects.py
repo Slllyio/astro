@@ -9,11 +9,13 @@ import pytest
 
 from app.parashara.doctrine.upagraha_effects import all_effects, house_effect
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 _UPAGRAHAS = ("Dhuma", "Vyatipata", "Parivesha", "Indrachapa", "Upaketu")
 
 
 class TestGrid:
+    @needs_corpus
     def test_full_60_cell_grid(self):
         g = all_effects()
         assert len(g) == 60
@@ -29,16 +31,19 @@ class TestGrid:
         for s in all_effects().values():
             assert s.text.strip()
 
+    @needs_corpus
     def test_vyatipata_2nd_recovered(self):
         # sl.15's number was OCR-destroyed; its 2nd-house clause is recovered as its own cell
         eff = house_effect("Vyatipata", 2)
         assert eff is not None and "2nd" in eff.text
 
+    @needs_corpus
     def test_block_endpoints(self):
         # each block's 12th-house cell names the 12th (the arithmetic lands correctly)
         assert "12th" in house_effect("Dhuma", 12).text
         assert "12th" in house_effect("Upaketu", 12).text
 
+    @needs_corpus
     def test_dhuma_first_is_ascendant(self):
         assert "ascendant" in house_effect("Dhuma", 1).text.lower()
 

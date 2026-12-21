@@ -12,9 +12,11 @@ from app.parashara.doctrine.karakamsa_effects import (
     sections,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestCatalogue:
+    @needs_corpus
     def test_indexes_the_chapter_sections(self):
         ss = sections()
         assert len(ss) >= 15                       # ~17 CAPS sections in ch.33
@@ -33,6 +35,7 @@ class TestCatalogue:
             assert ";" not in s.title and ":" not in s.title
             assert "Brahmin" not in s.title
 
+    @needs_corpus
     def test_the_nth_from_karakamsa_houses_are_present(self):
         titles = " | ".join(s.title for s in sections()).upper()
         for ordinal in ("2ND", "9TH", "12TH"):
@@ -40,11 +43,13 @@ class TestCatalogue:
 
 
 class TestQueries:
+    @needs_corpus
     def test_karakamsa_in_signs_is_the_sl2_8_section(self):
         ks = karakamsa_in_signs()
         assert ks is not None and ks.slokas == "2-8"
         assert "Aries" in ks.text and "Pisces" in ks.text   # spans all twelve
 
+    @needs_corpus
     def test_find_greps_titles(self):
         assert any("PLANETS" in s.title.upper() for s in find("planets"))
         assert find("nonexistent-section") == ()

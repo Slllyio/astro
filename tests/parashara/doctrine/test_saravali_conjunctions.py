@@ -19,11 +19,13 @@ from app.parashara.doctrine.saravali_conjunctions import (
     triple_conjunction_effect,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 _GRAHAS = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
 
 
 class TestGrid:
+    @needs_corpus
     def test_all_21_pairs_present(self):
         g = all_conjunctions()
         assert len(g) == 21
@@ -34,6 +36,7 @@ class TestGrid:
         for s in all_conjunctions().values():
             assert verify(s.source) and s.source.work == "SARAVALI-15"
 
+    @needs_corpus
     def test_moon_venus_recovered_despite_ocr_number(self):
         # its sloka number scanned as roman "II."; the header recovered it
         eff = conjunction_effect("Moon", "Venus")
@@ -54,12 +57,14 @@ class TestChartDetector:
         lons = {g: (i * 40.0) for i, g in enumerate(_GRAHAS)}   # each in a distinct sign
         assert active_conjunctions(lons) == []
 
+    @needs_corpus
     def test_two_in_a_sign_is_one_pair(self):
         lons = {"Sun": 5.0, "Moon": 8.0, "Mars": 100.0, "Mercury": 130.0,
                 "Jupiter": 200.0, "Venus": 250.0, "Saturn": 300.0}
         ac = active_conjunctions(lons)
         assert len(ac) == 1 and ac[0][0] == frozenset({"Sun", "Moon"})
 
+    @needs_corpus
     def test_three_in_a_sign_yields_all_three_pairs(self):
         lons = {"Sun": 5.0, "Moon": 8.0, "Mars": 12.0, "Mercury": 130.0,
                 "Jupiter": 200.0, "Venus": 250.0, "Saturn": 300.0}
@@ -69,6 +74,7 @@ class TestChartDetector:
 
 
 class TestTripleGrid:
+    @needs_corpus
     def test_all_35_triples_present(self):
         g = all_triple_conjunctions()
         assert len(g) == 35
@@ -79,6 +85,7 @@ class TestTripleGrid:
         for s in all_triple_conjunctions().values():
             assert verify(s.source) and s.source.work == "SARAVALI-16"
 
+    @needs_corpus
     def test_headerless_triples_recovered(self):
         # five triples carry no "YOGA" keyword; block-by-named-grahas recovers them
         for trio in (("Jupiter", "Venus", "Saturn"), ("Mars", "Moon", "Saturn"),
@@ -93,6 +100,7 @@ class TestTripleGrid:
         with pytest.raises(ValueError):
             triple_conjunction_effect("Sun", "Moon", "Moon")
 
+    @needs_corpus
     def test_four_in_a_sign_yields_all_four_triples(self):
         lons = {"Sun": 5.0, "Moon": 8.0, "Mars": 12.0, "Mercury": 15.0,
                 "Jupiter": 200.0, "Venus": 250.0, "Saturn": 300.0}

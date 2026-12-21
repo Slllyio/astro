@@ -20,6 +20,7 @@ from app.parashara.doctrine.chara_karaka import (
     karakamsa,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _canonical():
@@ -65,10 +66,12 @@ class TestKarakamsa:
 
 
 class TestCitations:
+    @needs_corpus
     def test_all_sources_resolve(self):
         for c in (SOURCE, AK_RULE_SOURCE, SEVEN_SCHOOL_SOURCE, EIGHTH_KARAKA_REJECTED, KARAKAMSA_SOURCE):
             assert verify(c), c
 
+    @needs_corpus
     def test_rejected_eighth_marks_the_some_say_line(self):
         from app.parashara.doctrine.sources import passage
         text = (passage(f"{EIGHTH_KARAKA_REJECTED.work}:{EIGHTH_KARAKA_REJECTED.line}") or {}).get("text", "")

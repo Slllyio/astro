@@ -11,6 +11,7 @@ from app.parashara.doctrine.sources import passage, verify
 from app.parashara.primitives import ashtottari_dasha as ash
 from app.parashara.primitives import yogini_dasha as yog
 from app.parashara.primitives.nakshatra_dasha import dasha_timeline, total_years
+from corpus_presence import needs_corpus
 
 
 class TestFramework:
@@ -66,6 +67,7 @@ class TestYogini:
         assert tl[0].lord == "Rahu"                # Sankata's lord runs at birth
         assert sum(p.years for p in tl) == 36
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(yog.SOURCE)
         assert "Yogini" in passage("BPHS-46:5789")["text"]
@@ -113,6 +115,7 @@ class TestAshtottari:
         assert ash.is_applicable(rahu_house_from_lagna=7, rahu_house_from_lagna_lord=6) is False  # kendra
         assert ash.is_applicable(rahu_house_from_lagna=3, rahu_house_from_lagna_lord=5) is False  # trikona/lord
 
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(ash.SOURCE) and verify(ash.APPLICABILITY_SOURCE)
         assert "Astottari" in passage("BPHS-46:1627")["text"] or \

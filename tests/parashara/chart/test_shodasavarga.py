@@ -17,6 +17,7 @@ from app.parashara.chart.shodasavarga import (
 )
 from app.parashara.doctrine.sources import verify
 from app.raman_saab.chart import varga as _varga
+from corpus_presence import needs_corpus
 
 
 def _chart():
@@ -64,11 +65,13 @@ class TestDomains:
         assert "spouse" in VARGA_DOMAINS["D9"]
         assert "career" in VARGA_DOMAINS["D10"]
 
+    @needs_corpus
     def test_domains_source_resolves(self):
         assert verify(DOMAINS_SOURCE) and DOMAINS_SOURCE.work == "BPHS-7"
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-7"
         assert verify(DIVISIONS_SOURCE) and DIVISIONS_SOURCE.work == "BPHS-6"

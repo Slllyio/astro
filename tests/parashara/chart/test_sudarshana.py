@@ -16,6 +16,7 @@ from app.parashara.chart.sudarshana import (
     sudarshana_positions,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _chart():
@@ -70,5 +71,6 @@ class TestMeta:
     def test_references_are_the_three_lagnas(self):
         assert REFERENCES == ("Lagna", "Moon", "Sun")
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-74"

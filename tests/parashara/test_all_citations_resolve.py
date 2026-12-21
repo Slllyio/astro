@@ -13,6 +13,7 @@ from typing import Iterator
 
 import app.parashara as parashara_pkg
 from app.parashara.doctrine.sources import Citation, passage, verify
+from corpus_presence import needs_corpus
 
 _FRONTMATTER_MARKERS = ("topics:", "classical_refs:", "content_type:", "scraped_at:", "source_url:")
 
@@ -41,6 +42,7 @@ def test_some_citations_were_found():
     assert sum(1 for _ in _all_citations()) >= 15
 
 
+@needs_corpus
 def test_every_citation_resolves_to_real_doctrine():
     bad: list[str] = []
     for mod, name, cit in _all_citations():

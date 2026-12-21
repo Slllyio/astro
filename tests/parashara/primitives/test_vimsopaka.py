@@ -11,6 +11,7 @@ import pytest
 
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import vimsopaka as V
+from corpus_presence import needs_corpus
 
 
 class TestSchemes:
@@ -146,15 +147,18 @@ class TestFailsLoudly:
 
 
 class TestCitations:
+    @needs_corpus
     def test_every_scheme_citation_resolves(self):
         """Each scheme points at the sloka that defines it, and that line must exist on disk."""
         for scheme, cite in V.SCHEME_SOURCE.items():
             assert verify(cite), f"{scheme}: {cite.work}:{cite.line} does not resolve"
 
+    @needs_corpus
     def test_viswa_and_band_citations_resolve(self):
         assert verify(V.VISWA_SOURCE)
         assert verify(V.BANDS_SOURCE)
 
+    @needs_corpus
     def test_citations_point_at_the_right_text(self):
         """A citation that resolves to the wrong line is worse than none — it looks verified."""
         from app.parashara.doctrine.sources import passage

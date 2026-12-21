@@ -16,6 +16,7 @@ from app.parashara.primitives.lajjitadi_avastha import (
     lajjitadi,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 # a spread base: each graha in its own sign, no aspects/conjunctions unless a test sets them
 _APART = {"Sun": 5.0, "Moon": 35.0, "Mars": 100.0, "Mercury": 130.0,
@@ -72,6 +73,7 @@ class TestChart:
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-45"
         assert verify(DESTROYED_SOURCE) and DESTROYED_SOURCE.work == "BPHS-45"

@@ -11,17 +11,20 @@ from __future__ import annotations
 
 from app.parashara.doctrine.corpus_index import slokas_of
 from app.parashara.doctrine.sources import passage, resolve_file, verify
+from corpus_presence import needs_corpus
 
 _FRONTMATTER = ("topics:", "classical_refs:", "content_type:", "scraped_at:")
 
 
 class TestSaravali:
+    @needs_corpus
     def test_richly_indexed(self):
         total = sum(len(slokas_of(f"SARAVALI-{c}")) for c in range(1, 56))
         chapters = sum(1 for c in range(1, 56) if slokas_of(f"SARAVALI-{c}"))
         assert chapters >= 50
         assert total >= 900
 
+    @needs_corpus
     def test_citations_resolve_to_allied_text(self):
         s = slokas_of("SARAVALI-1")
         assert s and all(verify(x.source) for x in s)
@@ -31,12 +34,14 @@ class TestSaravali:
 
 
 class TestBrihatJataka:
+    @needs_corpus
     def test_indexed(self):
         total = sum(len(slokas_of(f"BJ-{c}")) for c in range(1, 30))
         assert total >= 200
 
 
 class TestChapterGlobTolerance:
+    @needs_corpus
     def test_two_digit_chapter_files_resolve(self):
         """Phaledeepika's files are `chapter_05_*` (2-digit); the resolver must still find them."""
         assert resolve_file("PHALA-5") is not None

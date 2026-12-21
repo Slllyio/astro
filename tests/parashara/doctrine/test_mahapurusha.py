@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine import mahapurusha as M
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _names(yogas):
@@ -42,6 +43,7 @@ class TestDetect:
 
 
 class TestCitations:
+    @needs_corpus
     def test_definition_and_effects_resolve(self):
         assert verify(M.DEF_SOURCE)
         for y in M.detect({"Saturn": 7, "Mars": 1}, asc_sign=1):

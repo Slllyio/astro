@@ -80,10 +80,15 @@ def lean_of(n_for: int, n_against: int) -> str:
 
 
 def _reasons(fired) -> tuple[Reason, ...]:
+    # The reading is the client text only: maintainer notes ("owned by H7...",
+    # "TODO(predicate ...)") are split off with the shared helper. They are not lost: the
+    # house-by-house block for the same rule already prints them in its fine-print line.
+    from app.raman_saab.monographs import split_maintainer_notes
     out: dict[str, Reason] = {}
     for fr in fired:
         src = fr.rule.source
-        out.setdefault(fr.rule.id, Reason(rule_id=fr.rule.id, reading=(fr.text or "").strip(),
+        reading = split_maintainer_notes((fr.text or "").strip())[0]
+        out.setdefault(fr.rule.id, Reason(rule_id=fr.rule.id, reading=reading,
                                           cite=f"{src.work}:{src.line}"))
     return tuple(out.values())
 

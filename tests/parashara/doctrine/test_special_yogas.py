@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine import special_yogas as S
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _names(y):
@@ -82,6 +83,7 @@ class TestNamedYogas:
         signs = {"Venus": 10, "Saturn": 7, "Jupiter": 7}
         assert S.srinatha(signs, asc_sign=1) is not None
 
+    @needs_corpus
     def test_detect_returns_cited_yogas(self):
         signs_lon = {"Jupiter": 10 * 30.0, "Venus": 10 * 30.0 + 5, "Sun": 60.0, "Moon": 40.0}
         for y in S.detect(signs_lon, asc_sign=1, moon_waxing=True):
@@ -89,6 +91,7 @@ class TestNamedYogas:
 
 
 class TestCitation:
+    @needs_corpus
     def test_sources_resolve(self):
         for c in (S.GAJA_KESARI_SOURCE, S.SUBHA_SOURCE, S.AMALA_SOURCE, S.PARVATA_SOURCE,
                   S.CHAMARA_SOURCE, S.SRINATHA_SOURCE):

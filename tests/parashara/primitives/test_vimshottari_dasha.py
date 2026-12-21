@@ -10,6 +10,7 @@ import pytest
 
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import vimshottari_dasha as V
+from corpus_presence import needs_corpus
 
 
 class TestCycle:
@@ -61,5 +62,6 @@ class TestTimeline:
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(V.SEED_SOURCE) and verify(V.DURATIONS_SOURCE)

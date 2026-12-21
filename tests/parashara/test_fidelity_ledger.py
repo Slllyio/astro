@@ -10,8 +10,10 @@ reproducing — so a regression cannot pass silently.
 from __future__ import annotations
 
 from tools.parashara.fidelity_ledger import ledger, summary
+from corpus_presence import needs_corpus
 
 
+@needs_corpus
 def test_all_worked_results_reproduced(capsys):
     reproduced, total, detail = summary()
     failures = [(name, exp, got) for name, ok, exp, got in detail if not ok]
@@ -27,6 +29,7 @@ def test_ledger_does_not_shrink():
     assert len(ledger()) >= 30
 
 
+@needs_corpus
 def test_every_ledger_citation_resolves():
     from app.parashara.doctrine.sources import verify
     for ex in ledger():

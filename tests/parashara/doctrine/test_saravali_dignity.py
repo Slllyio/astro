@@ -16,11 +16,13 @@ from app.parashara.doctrine.saravali_dignity import (
     graha_dignity,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 _DIGNITIES = ("exalted", "moolatrikona", "own", "friendly", "debilitated")
 
 
 class TestConcentrationGrid:
+    @needs_corpus
     def test_full_ladder_every_dignity(self):
         g = all_concentration_effects()
         assert len(g) == 30                      # 5 dignities x counts 2..7
@@ -32,12 +34,15 @@ class TestConcentrationGrid:
         for s in all_concentration_effects().values():
             assert verify(s.source) and s.source.work == "SARAVALI-45"
 
+    @needs_corpus
     def test_all_seven_exalted_is_the_emperor_verdict(self):
         assert "emperor" in concentration_effect("exalted", 7).text.lower()
 
+    @needs_corpus
     def test_two_exalted_is_rich_and_famous(self):
         assert "famous" in concentration_effect("exalted", 2).text.lower()
 
+    @needs_corpus
     def test_each_rung_speaks_of_its_own_count(self):
         # the parsed sentence for count N must not be the sentence for a different count
         for d in _DIGNITIES:
@@ -78,6 +83,7 @@ class TestChartFacing:
         assert counts["exalted"] == 7            # all placed in exaltation signs above
         assert sum(counts.values()) <= 7
 
+    @needs_corpus
     def test_two_sharing_a_dignity_surfaces_a_verdict(self):
         hits = active_concentrations({"Sun": 1, "Moon": 2})   # both exalted
         assert hits["exalted"][0] == 2

@@ -8,9 +8,11 @@ from __future__ import annotations
 
 from app.parashara.doctrine.corpus_index import find_slokas, slokas_of
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestSlokasOf:
+    @needs_corpus
     def test_indexes_a_clean_chapter(self):
         """ch.24 (the clean lord-grid) yields a long, ordered, fully-cited sloka run."""
         s = slokas_of("BPHS-24")
@@ -18,6 +20,7 @@ class TestSlokasOf:
         assert [x.number for x in s] == sorted(x.number for x in s)
         assert all(verify(x.source) for x in s)
 
+    @needs_corpus
     def test_broad_corpus_coverage(self):
         """The indexer works across the whole BPHS, not just one chapter — coverage is substantial."""
         indexed = [c for c in range(1, 98) if slokas_of(f"BPHS-{c}")]
@@ -29,6 +32,7 @@ class TestSlokasOf:
         assert slokas_of("BPHS-999") == ()
         assert slokas_of("NOSUCHBOOK-1") == ()
 
+    @needs_corpus
     def test_range_prefixed_slokas_are_indexed(self):
         """Chapters that number slokas as ranges without a trailing period ("3-5 These yogas...",
         "6-7 MAHA RAJA YOGA") must still index — Raja (ch.39) and Dhana (ch.41) use this heavily."""
@@ -43,6 +47,7 @@ class TestSlokasOf:
 
 
 class TestFindSlokas:
+    @needs_corpus
     def test_cited_grep(self):
         """find_slokas returns only matching, still-cited slokas."""
         hits = find_slokas("BPHS-24", r"co-?bo")     # ch.24 mentions co-born under the 3rd lord

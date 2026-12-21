@@ -15,6 +15,7 @@ from app.parashara.synthesis.activation import (
     QUALITY_RANK, TARGETING_SOURCE, active_windows, influences, md_quality, window_quality)
 
 from types import SimpleNamespace
+from corpus_presence import needs_corpus
 
 
 def _chart(asc_sign: int, signs: dict[str, int]) -> SimpleNamespace:
@@ -76,6 +77,7 @@ class TestWindowQuality:
         quality, ad_from_md, dig = window_quality(ch, "Mars", "Mars")
         assert ad_from_md == 1 and dig == 1 and quality == "auspicious"
 
+    @needs_corpus
     def test_sources_resolve(self):
         """Every activation citation points at a real corpus line."""
         for src in (TARGETING_SOURCE, MD_QUALITY_SOURCE, AD_QUALITY_SOURCE,

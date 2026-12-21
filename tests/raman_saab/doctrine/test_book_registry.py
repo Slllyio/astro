@@ -67,6 +67,7 @@ def test_out_of_scope_books_are_non_citable():
         assert verify(Citation(f"{b.tag}-1", 1)) is False, f"{b.tag} citation must NOT verify"
 
 
+@needs_corpus
 def test_corroboration_books_resolve_but_are_not_natal_citable():
     """Corroboration books (BPHS, Phaladeepika) RESOLVE — click-to-source works — but are barred
     from the natal registry: `is_natal_citable` is False for every one. This is the 2026-08-21

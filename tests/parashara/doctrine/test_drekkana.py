@@ -8,6 +8,7 @@ from __future__ import annotations
 from app.parashara.chart.cast import cast
 from app.parashara.doctrine.drekkana import DEITIES, SOURCE, drekkana, drekkana_all
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestDecanate:
@@ -42,5 +43,6 @@ class TestChart:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(SOURCE) and SOURCE.work == "BPHS-6"

@@ -22,6 +22,7 @@ from app.parashara.doctrine.arudha import (
     upapada,
 )
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 class TestWorkedExamples:
@@ -102,6 +103,7 @@ class TestPadaFinance:
         if not pf.related:
             assert pf.nature == "none" and not pf.uninterrupted
 
+    @needs_corpus
     def test_finance_sources_resolve(self):
         for c in (FINANCE_SOURCE, UNINTERRUPTED_SOURCE, QUANTUM_SOURCE):
             assert verify(c) and c.work == "BPHS-29"
@@ -130,6 +132,7 @@ class TestSpouseFromUpapada:
         s = spouse_from_upapada(self._chart())
         assert s.gemini_special == (s.second_sign == 3)
 
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(UPAPADA_SPOUSE_SOURCE) and UPAPADA_SPOUSE_SOURCE.work == "BPHS-30"
 
@@ -150,6 +153,7 @@ class TestNodeSafety:
 
 
 class TestCitations:
+    @needs_corpus
     def test_sources_resolve(self):
         assert verify(RULE_SOURCE) and RULE_SOURCE.work == "BPHS-29"
         assert verify(EXCEPTION_SOURCE) and EXCEPTION_SOURCE.work == "BPHS-29"

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives.deeptadi_avastha import SOURCE, deeptadi
+from corpus_presence import needs_corpus
 
 
 class TestDignityState:
@@ -35,5 +36,6 @@ class TestFlags:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(SOURCE)

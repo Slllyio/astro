@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine.sources import verify
 from app.parashara.primitives import combustion as C
+from corpus_presence import needs_corpus
 
 
 class TestIsCombust:
@@ -42,5 +43,6 @@ class TestCombustPlanets:
 
 
 class TestCitation:
+    @needs_corpus
     def test_source_resolves(self):
         assert verify(C.SOURCE)

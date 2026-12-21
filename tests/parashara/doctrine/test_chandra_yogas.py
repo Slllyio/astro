@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from app.parashara.doctrine import chandra_yogas as C
 from app.parashara.doctrine.sources import verify
+from corpus_presence import needs_corpus
 
 
 def _names(yogas):
@@ -57,6 +58,7 @@ class TestAdhi:
 
 
 class TestCitations:
+    @needs_corpus
     def test_all_sources_resolve(self):
         assert verify(C.SUNAPHA_SOURCE) and verify(C.KEMADRUMA_SOURCE)
         assert verify(C.ADHI_SOURCE) and verify(C.DHANA_SOURCE)

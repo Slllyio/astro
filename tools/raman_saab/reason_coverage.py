@@ -35,9 +35,20 @@ Each carries a kind, the planets it names, a sign and, for a yoga, its name.
   when the factor names none).
 - ``s.both``: a ``same`` mark where the matching extra reasons ALSO carry the other sign. Such a
   match says little, so it is counted apart; a display that shows both signs cannot hide here.
-- ``chance``: the same factor marked against the extra reasons of the NEXT chart in the coding
-  that has the same house (cyclic). What another person's chart also "matches" is looseness of
-  the rule, not a reason shown.
+
+WRONG-CHART CONTROL (2026-12-21, fixed and committed before its first run). What another person's
+chart also "matches" is looseness of the rule, not a reason shown. So every matter is also read,
+same house and same matter, on ``N_OTHER`` charts drawn from the scored pool with a fixed seed
+(never the same birth moment), and each factor is marked against those lines too:
+
+- ``right``: matched (``same``) by the page's machine-matched lines (the order of checks or the
+  extra reasons) on the person's own chart;
+- ``wrong``: the average number matched when the lines come from the other charts;
+- ``gain`` = right - wrong. THIS is the headline figure; the raw one is quoted beside it.
+
+The judge's column was matched by hand on the right chart only, so it has no control and is not
+in ``gain``. ``shown`` / ``s.wrong`` / ``s.gain`` give the same three for the extra reasons alone.
+This replaces the first control (one neighbouring chart).
 
 Usage:
     python -m tools.raman_saab.reason_coverage            # prints the table, writes the JSON
@@ -46,6 +57,7 @@ from __future__ import annotations
 
 import collections
 import json
+import random
 import re
 import sys
 from pathlib import Path
@@ -53,6 +65,7 @@ from pathlib import Path
 DIR = Path("docs/raman_saab/reason_coding")
 OUT = DIR / "procedure_reader_coverage.json"
 PLANETS = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu")
+N_OTHER, SEED = 25, 20261221
 NOT_CHART = ("dasa_timing", "life_fact")
 _DUSTHANA = re.compile(r"lord of the [^)]*\b(6th|8th|12th)\b")
 
@@ -165,14 +178,14 @@ def main() -> None:
     skipped = 0
     shown_out: dict[str, list[str]] = {}
     n_shown: list[int] = []
-    by_house: dict[int, list[str]] = collections.defaultdict(list)
-    for m in key.values():
-        if m["chart"] in recs and m["chart"] not in by_house[int(m["house"])]:
-            by_house[int(m["house"])].append(m["chart"])
+    pool = sorted({m["chart"] for m in key.values() if m["chart"] in recs})
+    rng = random.Random(SEED)
+
+    def chart_of(cid: str):
+        return charts.get(cid) or charts.setdefault(cid, tg.build_chart(recs[cid]))
 
     def extra(cid: str, house: int, sig: str):
-        ch = charts.get(cid) or charts.setdefault(cid, tg.build_chart(recs[cid]))
-        return display_reasons(ch, house, matter_for(house, sig).key)
+        return display_reasons(chart_of(cid), house, matter_for(house, sig).key)
 
     for k, v in coded.items():
         facts = v.get("factors") or []
@@ -182,12 +195,14 @@ def main() -> None:
         if m["chart"] not in recs:
             skipped += 1
             continue
-        ch = charts.get(m["chart"]) or charts.setdefault(m["chart"], tg.build_chart(recs[m["chart"]]))
+        ch = chart_of(m["chart"])
         reading = read_matter(ch, int(m["house"]), m["sig"], with_timing=False)
         jm = judge.get(k, [])
-        house, peers = int(m["house"]), by_house[int(m["house"])]
+        house = int(m["house"])
         mine = extra(m["chart"], house, m["sig"])
-        other = extra(peers[(peers.index(m["chart"]) + 1) % len(peers)], house, m["sig"])
+        others = rng.sample([c for c in pool if chart_of(c).jd_ut != ch.jd_ut], N_OTHER)
+        wrong = [(read_matter(chart_of(c), house, m["sig"], with_timing=False),
+                  extra(c, house, m["sig"])) for c in others]
         n_shown.append(len(mine))
         marks, shown = [], []
         for i, f in enumerate(facts):
@@ -206,19 +221,27 @@ def main() -> None:
             t["shown"] += s == "same"
             t["shown_both"] += both
             t["shown_opposite"] += s == "opposite"
-            t["chance"] += mark_shown(f, other)[0] == "same"
+            t["right"] += p == "same" or s == "same"
+            for w_reading, w_extra in wrong:
+                w_s = mark_shown(f, w_extra)[0] == "same"
+                t["shown_wrong"] += w_s / N_OTHER
+                t["wrong"] += (w_s or mark(f, w_reading) == "same") / N_OTHER
             t["any"] += j == "covered" or p == "same" or s == "same"
         out[k], shown_out[k] = marks, shown
     tot = collections.Counter()
     cols = (("n", "n"), ("judge", "judge"), ("reader", "reader"), ("either", "either"),
             ("r.opp", "reader_opposite"), ("r.named", "reader_named"), ("shown", "shown"),
-            ("s.both", "shown_both"), ("s.opp", "shown_opposite"), ("chance", "chance"),
-            ("any", "any"))
+            ("s.both", "shown_both"), ("s.opp", "shown_opposite"), ("any", "any"),
+            ("right", "right"), ("wrong", "wrong"), ("gain", "gain"),
+            ("s.wrong", "shown_wrong"), ("s.gain", "shown_gain"))
     print(f"{'type':18}" + "".join(f"{h:>8}" for h, _ in cols))
     for t, c in sorted(table.items(), key=lambda kv: -kv[1]["n"]):
+        c["gain"], c["shown_gain"] = c["right"] - c["wrong"], c["shown"] - c["shown_wrong"]
         tot.update(c)
-        print(f"{t:18}" + "".join(f"{c[x]:8}" for _, x in cols))
-    print(f"{'ALL':18}" + "".join(f"{tot[x]:8}" for _, x in cols))
+        print(f"{t:18}" + "".join(f"{c[x]:8.0f}" for _, x in cols))
+    print(f"{'ALL':18}" + "".join(f"{tot[x]:8.0f}" for _, x in cols))
+    print(f"HEADLINE: right {tot['right']}, wrong chart {tot['wrong']:.0f}, "
+          f"difference {tot['gain']:.0f} of {tot['n']} (control: {N_OTHER} other charts per matter)")
     print(f"extra reasons shown per matter: mean {sum(n_shown) / len(n_shown):.1f}, "
           f"most {max(n_shown)}")
     chart_n = tot["n"] - sum(table[t]["n"] for t in NOT_CHART)

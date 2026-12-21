@@ -417,7 +417,7 @@ def _navamsa(chart: RamanChart, house: int, bodies: dict[str, str]) -> list[Disp
         at = gr.count(nl, p.navamsa_sign)
         sign = -1 if at in _DUSTHANA else 1 if at in _GOOD_HOUSES else 0
         out.append(DisplayReason("navamsa", f"in the Navamsa {who} is in the {ordinal(at)} from "
-                                 "the Navamsa Lagna", sign, "HTJAH-I:486-487"))
+                                 "the Navamsa Lagna", sign, "HTJAH-I:486-487", APPLIED))
         friend = gr.sign_relation(planet, p.navamsa_sign) if planet in _SEVEN else "neutral"
         if SIGN_LORDS[p.navamsa_sign] != planet and friend != "neutral" \
                 and p.navamsa_sign not in (rel.EXALTATION[planet][0], rel.DEBILITATION[planet][0]):
